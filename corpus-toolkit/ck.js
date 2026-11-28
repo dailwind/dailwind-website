@@ -38,7 +38,7 @@
     list.replaceChildren();
     buttons.forEach(function (b) {
       if (term && b.textContent.toLowerCase().indexOf(term) < 0 && b.dataset.group.toLowerCase().indexOf(term) < 0) return;
-      if (b.dataset.group !== last) { var h = document.createElement('p'); h.className = 'ck-sheet-group'; h.textContent = b.dataset.group; list.append(h); last = b.dataset.group; }
+      if (b.dataset.group !== last) { var h = document.createElement('p'); h.className = 'ck-sheet-group'; h.dataset.group = b.dataset.group; h.textContent = b.dataset.group; list.append(h); last = b.dataset.group; }
       var x = document.createElement('button'); x.type = 'button'; x.className = 'ck-sheet-item'; x.dataset.group = b.dataset.group;
       x.textContent = b.textContent; if (b.hasAttribute('aria-current')) x.setAttribute('aria-current', 'true');
       x.addEventListener('click', function () { b.click(); dlg.close(); document.querySelector('.analysis-panel').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
