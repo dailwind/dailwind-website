@@ -1,3 +1,31 @@
 /* Shared Dailwind workspace finish. No analysis behavior or storage IDs change. */
 :root{--accent:#0071e3;--tint:#edf5ff}
 .prep-top{background:#fbfbfd;border-bottom-color:#e2e4e8}.prep-sidebar{background:#f5f5f7}.prep-panel{border-color:#e1e4e8;border-radius:20px}.prep-main .primary,.prep-sidebar .primary{background:#0071e3;border-color:#0071e3;color:white;border-radius:999px}.prep-main input,.prep-main select,.prep-sidebar input:not([type=checkbox]),.prep-sidebar select{border-radius:12px}.prep-main button:not(.file-buttons button),.prep-sidebar button:not(.file-buttons button){border-radius:999px}.prep-top a{display:inline-flex;align-items:center}.prep-top button:focus-visible,.prep-main button:focus-visible,.prep-sidebar button:focus-visible{outline:3px solid #0071e3;outline-offset:3px}.prep-title h2{font-size:clamp(30px,3.5vw,48px);letter-spacing:-1.8px;line-height:1.12;margin:5px 0 14px}#mat-member-signout{float:right;margin:12px 22px;border:1px solid #cdd3dc;background:#fff;border-radius:999px;padding:10px 15px;color:#0066cc;font:12px system-ui;min-height:44px}
+/* ===== Toolkits page, simple and calm (Nov 2026): one search box, one row of recent tools,
+   one row of categories. The extra hint lines are hidden. ===== */
+.finder-hero .finder-examples,.finder-hero .finder-privacy,.finder-hero .finder-resume{display:none!important}
+.finder-hero .finder-search:not(#fx){max-width:660px!important;margin:28px auto 0!important}
+.finder-hero .finder-search>div:not(#fx){min-height:58px!important;height:58px!important;padding:6px 6px 6px 20px!important;border-radius:999px!important;background:#fff!important;border:1px solid #e3e3e8!important;box-shadow:0 8px 24px -14px rgba(20,25,45,.25)!important;display:flex!important;align-items:center!important;gap:10px}
+.finder-hero .finder-search input:not(#fx){font-size:16px!important;height:44px!important;min-height:0!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;flex:1;min-width:0}
+.finder-hero .finder-search button:not(#fx){height:46px!important;min-height:0!important;padding:0 22px!important;font-size:14px!important;font-weight:600!important;border-radius:999px!important;white-space:nowrap}
+/* recently used: one quiet line */
+.finder-hero .finder-recent:not(#fx){display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:safe center;gap:8px!important;max-width:760px;margin:18px auto 0!important;padding:2px 4px!important;overflow-x:auto;scrollbar-width:none;background:none!important;border:0!important;box-shadow:none!important}
+.finder-hero .finder-recent::-webkit-scrollbar{display:none}
+.finder-hero .finder-recent-label:not(#fx){flex:none;font-size:13px!important;font-weight:500!important;color:#86868b!important;margin-right:2px}
+.finder-hero .finder-recent-chip:not(#fx){flex:none;display:inline-flex;align-items:center;height:32px!important;min-height:0!important;padding:0 13px!important;font-size:13px!important;font-weight:500;color:#1d1d1f!important;background:#fff!important;border:1px solid #e3e3e8!important;border-radius:999px!important;box-shadow:none!important;text-decoration:none!important;white-space:nowrap}
+.finder-hero .finder-recent-chip:hover{border-color:#c7c7cc!important}
+.finder-hero .finder-recent .finder-resume-clear:not(#fx){flex:none;font-size:12.5px!important;color:#86868b!important;background:none!important;border:0!important;padding:0 4px!important;min-height:0!important;box-shadow:none!important}
+/* categories: one simple row, no box around it */
+.finder-library .finder-categories:not(#fx){display:flex!important;flex-wrap:nowrap!important;justify-content:safe center!important;gap:6px!important;overflow-x:auto;scrollbar-width:none;padding:4px 2px 10px!important;margin:8px 0 6px!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;position:static!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.finder-library .finder-categories::-webkit-scrollbar{display:none}
+.finder-library .finder-categories button:not(#fx){flex:none;gap:6px!important;height:36px!important;min-height:0!important;padding:0 14px!important;font-size:13.5px!important;font-weight:500!important;color:#3a3a40!important;background:#fff!important;border:1px solid #e3e3e8!important;border-radius:999px!important;box-shadow:none!important;white-space:nowrap}
+.finder-library .finder-categories button:hover{border-color:#c7c7cc!important}
+.finder-library .finder-categories button[aria-pressed=true]:not(#fx){background:#1d1d1f!important;border-color:#1d1d1f!important;color:#fff!important}
+.finder-library .finder-categories .finder-chip-count:not(#fx){min-width:0!important;height:auto!important;padding:0!important;background:none!important;font-size:12px!important;font-weight:500!important;color:#a1a1a6!important}
+.finder-library .finder-categories button[aria-pressed=true] .finder-chip-count:not(#fx){color:rgba(255,255,255,.6)!important}
+@media(max-width:760px){.finder-library .finder-categories:not(#fx),.finder-hero .finder-recent:not(#fx){justify-content:flex-start!important}.finder-hero .finder-search button:not(#fx){padding:0 16px!important}}
+.finder-hero .finder-search input:not(#fx){width:auto!important;max-width:none!important}
+.finder-hero .finder-search button:not(#fx){flex:none!important;width:auto!important}
+@media(min-width:761px){.finder-library .finder-categories:not(#fx){flex-wrap:wrap!important;justify-content:center!important;overflow:visible}}
+@media(max-width:760px){.finder-hero .finder-search>div:not(#fx){padding-left:16px!important}.finder-hero .finder-search button:not(#fx){padding:0 14px!important;font-size:13px!important}.finder-hero .finder-search input:not(#fx){font-size:15px!important}}
+.finder-hero .finder-search button::before,.finder-hero .finder-search button::after{content:none!important;display:none!important}
