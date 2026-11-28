@@ -29,6 +29,7 @@
       sets[i].classList.add('is-on');
     }
     picks.forEach(function (p, k) { p.classList.toggle('is-on', k === i); p.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    document.documentElement.style.setProperty('--app-accent', accentOf(i));
     links(i);
     cur = i;
   }
@@ -75,6 +76,7 @@
     stage.addEventListener('pointerleave', function () { stage.style.setProperty('--px', 0); stage.style.setProperty('--py', 0); });
   }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(root);
+  document.documentElement.style.setProperty('--app-accent', accentOf(0));
   links(0);
   schedule();
 })();
