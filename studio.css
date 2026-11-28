@@ -213,6 +213,6 @@ body.reading-greek .header,.reading-greek .header{border:0!important;background:
 }
 @media(min-width:901px) and (max-width:1180px){.header nav>a:nth-child(3){margin-right:126px!important;padding:0 14px!important}.header nav>a:nth-child(7){width:114px}.header .header-row{padding:0 20px!important}}
 @media(max-width:900px){.header .brand-logo{height:24px!important}}
-/* home page: see-through bar over the showcase colours; frosted after scrolling */
-.header.home-header:not(.is-scrolled){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+/* home page: the bar is frosted from the top, the colours show softly through it */
+.header.home-header{background:rgba(250,250,252,.72)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important;backdrop-filter:saturate(180%) blur(20px)!important;box-shadow:0 1px 0 rgba(0,0,0,.06)!important}
 .header.is-scrolled{background:rgba(250,250,252,.82)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important;backdrop-filter:saturate(180%) blur(20px)!important;box-shadow:0 1px 0 rgba(0,0,0,.06)!important}
