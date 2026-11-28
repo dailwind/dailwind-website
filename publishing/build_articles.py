@@ -108,6 +108,60 @@ def meta_description(meta,summary):
     extra=(' By '+meta['author']+',' if meta.get('author') else '')+' free to read in the Dailwind Reading Room.'
     return summary+extra if len(summary+extra)<=165 else summary
 
+# ---- Reading Room v2 (Nov 2026, "News Hub" style): covers, avatars and cards ----
+PALETTES=[('#dff3e4','#7cc79a','#1f7a4d'),('#fde7ef','#f29bbd','#b03a6f'),('#e5edff','#93aef7','#2d55c4'),('#fff1d6','#f6c56b','#a5670c'),('#efe6ff','#b9a0f5','#6a43c9'),('#dcf5f5','#7fd3d3','#16787a')]
+def _hash(text):return int(hashlib.sha256(text.encode()).hexdigest()[:8],16)
+CAT_PALETTE=(('poe',1),('fiction',3),('story',3),('education',2),('research',4),('essay',5),('app',0),('teach',0))
+def palette(cat):
+    c=(cat or 'reading').casefold()
+    for key,i in CAT_PALETTE:
+        if key in c:return PALETTES[i]
+    return PALETTES[_hash(c)%len(PALETTES)]
+def glyph(item):
+    c=(item.get('category') or '').casefold()
+    if item.get('format')=='pdf':return 'PDF'
+    if 'poe' in c:return '\u275d'
+    if 'fiction' in c or 'story' in c:return '\u00a7'
+    return '\u00b6'
+def cover(item,cls='rh-cover'):
+    a,b,c=palette(item.get('category'))
+    return ('<div class="'+cls+'" style="--c1:'+a+';--c2:'+b+';--c3:'+c+'" aria-hidden="true"><i class="rh-cover-orb"></i><i class="rh-cover-orb o2"></i>'
+            '<span class="rh-cover-glyph">'+glyph(item)+'</span><span class="rh-cover-cat">'+escape(item.get('category') or 'Reading')+'</span>'
+            '<span class="rh-cover-title">'+escape(item['title'])+'</span></div>')
+def initials(name):
+    parts=[w for w in re.split(r'\s+',name or '') if w[:1].isalpha()]
+    return ((parts[0][0]+(parts[-1][0] if len(parts)>1 else '')) if parts else 'D').upper()
+def avatar(item):
+    a,b,c=palette(item.get('author') or 'Dailwind')
+    return '<span class="rh-av" style="--c2:'+b+';--c3:'+c+'" aria-hidden="true">'+escape(initials(item.get('author')))+'</span>'
+def nice_date(when):
+    try:d=date.fromisoformat(when);return d.strftime('%d %b %Y').lstrip('0')
+    except Exception:return ''
+def reading(item):return 'PDF' if item.get('format')=='pdf' else str(item.get('minutes') or 1)+' min read'
+def head(item,url,tag='h3'):
+    when=item.get('date') or ''
+    return ('<header class="rh-card-head">'+avatar(item)+'<div class="rh-who"><b>'+escape(item.get('author') or 'Dailwind')+'</b>'
+            +('<time datetime="'+escape(when,quote=True)+'" data-rh-ago>'+nice_date(when)+'</time>' if when else '<span>Reading Room</span>')+'</div>'
+            '<a class="rh-circle rh-go" href="'+url+'" tabindex="-1" aria-hidden="true"></a></header>'
+            '<'+tag+' class="rh-title"><a href="'+url+'">'+escape(item['title'])+'</a></'+tag+'>')
+def card(item):
+    url=escape(item['url'],quote=True);fmt=item['format']
+    search=escape(' '.join([item.get(k,'') for k in ('title','author','summary','category','original_title','original_author')]).casefold(),quote=True)
+    return ('<article class="rh-card" data-article-row data-format="'+fmt+'" data-cat="'+escape((item.get('category') or '').casefold(),quote=True)+'" data-search="'+search+'">'
+            +head(item,url)+'<a class="rh-cover-link" href="'+url+'" tabindex="-1" aria-hidden="true">'+cover(item)+'</a>'
+            '<p class="rh-sum">'+escape(item.get('summary') or '')+'</p>'
+            '<footer class="rh-foot"><span class="rh-chip rh-time">'+reading(item)+'</span><span class="rh-chip">'+escape(item.get('category') or 'Reading')+'</span>'
+            '<button class="rh-circle rh-share" type="button" data-share="'+url+'" data-title="'+escape(item['title'],quote=True)+'" aria-label="Share '+escape(item['title'],quote=True)+'"></button></footer></article>')
+def deck_card(item,i):
+    url=escape(item['url'],quote=True)
+    return ('<article class="rh-dcard'+(' is-front' if i==0 else '')+'" data-rh-card="'+str(i)+'">'+head(item,url)
+            +'<a class="rh-cover-link" href="'+url+'" tabindex="-1" aria-hidden="true">'+cover(item)+'</a>'
+            '<footer class="rh-foot"><span class="rh-chip rh-time">'+reading(item)+'</span><span class="rh-chip">'+escape(item.get('category') or 'Reading')+'</span>'
+            '<button class="rh-circle rh-share" type="button" data-share="'+url+'" data-title="'+escape(item['title'],quote=True)+'" aria-label="Share '+escape(item['title'],quote=True)+'"></button></footer></article>')
+def latest_row(item):
+    url=escape(item['url'],quote=True)
+    return ('<a class="rh-mini" href="'+url+'">'+cover(item,'rh-cover rh-cover-sm')+'<span><b>'+escape(item['title'])+'</b><small>'+escape(item.get('author') or 'Dailwind')+' · '+reading(item)+'</small></span></a>')
+
 def build(site,template):
     source=site/'articles/uploads';read=site/'articles/read';source.mkdir(parents=True,exist_ok=True)
     shell=template.read_text();entries=[];pages=[]
@@ -120,7 +174,7 @@ def build(site,template):
             with path.open('rb') as f:
                 if not f.read(1024).lstrip().startswith(b'%PDF-'):raise ValueError(f'{path.name} is not a PDF. Export it as PDF first.')
             body='<div class="pdf-note"><span class="pdf-label">PDF DOCUMENT</span><p>This article is available as a PDF. Open it in your browser or download a copy.</p><div class="button-row"><a class="button" href="../'+escape(meta['file'],quote=True)+'">Open PDF ↗</a><a class="underlink" href="../'+escape(meta['file'],quote=True)+'" download>Download PDF</a></div><p class="small-text">'+f'{path.stat().st_size/1024/1024:.1f} MB'+'</p></div>'
-        else:body=markdown(text,path.suffix.lower()=='.txt')
+        else:body=markdown(text,path.suffix.lower()=='.txt');meta['minutes']=max(1,round(len(re.findall(r"\w+",text))/200))
         notices=[]
         if meta.get('translation_note'):
             original=''
@@ -132,21 +186,27 @@ def build(site,template):
         body=''.join(notices)+body
         byline=' · '.join(filter(None,[escape(meta['author']),escape(meta['date']),{'md':'Online reading','txt':'Text','pdf':'PDF'}[meta['format']]]))
         summary=meta['summary'] or ('A shared PDF document.' if meta['format']=='pdf' else 'An article from the Dailwind App Studio reading room.')
-        mapping={'__ARTICLE_PAGE_TITLE__':escape(page_title(meta),quote=True),'__ARTICLE_META_DESCRIPTION__':escape(meta_description(meta,summary),quote=True),'__ARTICLE_TITLE__':escape(meta['title'],quote=True),'__ARTICLE_DESCRIPTION__':escape(meta['summary'] or ('A shared PDF document.' if meta['format']=='pdf' else 'An article from the Dailwind App Studio reading room.'),quote=True),'__ARTICLE_CATEGORY__':escape(meta['category']),'__ARTICLE_BYLINE__':byline,'__ARTICLE_SLUG__':slug,'__ARTICLE_BODY__':body}
-        page=re.sub(r'__ARTICLE_(?:PAGE_TITLE|META_DESCRIPTION|TITLE|DESCRIPTION|CATEGORY|BYLINE|SLUG|BODY)__',lambda m:mapping[m[0]],shell)
+        mapping={'__ARTICLE_PAGE_TITLE__':escape(page_title(meta),quote=True),'__ARTICLE_META_DESCRIPTION__':escape(meta_description(meta,summary),quote=True),'__ARTICLE_TITLE__':escape(meta['title'],quote=True),'__ARTICLE_DESCRIPTION__':escape(meta['summary'] or ('A shared PDF document.' if meta['format']=='pdf' else 'An article from the Dailwind App Studio reading room.'),quote=True),'__ARTICLE_CATEGORY__':escape(meta['category']),'__ARTICLE_BYLINE__':byline,'__ARTICLE_SLUG__':slug,'__ARTICLE_BODY__':body,'__ARTICLE_COVER__':cover(meta,'rh-cover rh-cover-hero'),'__ARTICLE_AVATAR__':avatar(meta),'__ARTICLE_AUTHOR__':escape(meta['author'] or 'Dailwind'),'__ARTICLE_DATE__':escape(meta['date'],quote=True),'__ARTICLE_DATE_TEXT__':nice_date(meta['date']) or 'Reading Room','__ARTICLE_READING__':reading(meta),'__ARTICLE_URL__':escape(meta['url'],quote=True)}
+        page=re.sub(r'__ARTICLE_(?:PAGE_TITLE|META_DESCRIPTION|TITLE|DESCRIPTION|CATEGORY|BYLINE|SLUG|BODY|COVER|AVATAR|AUTHOR|DATE_TEXT|DATE|READING|URL)__',lambda m:mapping[m[0]],shell)
         pages.append((slug+'.html',page));entries.append(meta)
     entries.sort(key=lambda e:(e['date'],e['title'].casefold()),reverse=True)
     # Commit generated files only once every input has validated.
     if read.exists():shutil.rmtree(read)
     read.mkdir(parents=True)
     for name,html in pages:(read/name).write_text(html)
-    rows=[]
+    rows=[card(item) for item in entries]
+    cats=[]
     for item in entries:
-        title=escape(item['title']);url=escape(item['url'],quote=True);fmt=item['format'];meta=' · '.join(filter(None,[escape(item['author']),escape(item['date']),fmt.upper() if fmt!='md' else 'READ ONLINE']))
-        search=escape(' '.join([item.get(k,'') for k in ('title','author','summary','category','original_title','original_author')]).casefold(),quote=True)
-        rows.append(f'<article class="article-row" data-article-row data-format="{fmt}" data-search="{search}"><div class="article-row-meta"><span>{escape(item["category"])}</span></div><div><h2><a href="{url}">{title}</a></h2><p>{escape(item["summary"])}</p><p class="article-byline">{meta}</p></div><a class="article-arrow" href="{url}" aria-label="Read {title}">↗</a><span class="article-format">{fmt.upper() if fmt!="md" else "READ ONLINE"}</span></article>')
+        c=item.get('category') or ''
+        if c and c.casefold() not in [x.casefold() for x in cats]:cats.append(c)
+    pills='<button class="rh-pill is-on" type="button" data-rh-cat="all" aria-pressed="true">All</button>'+''.join('<button class="rh-pill" type="button" data-rh-cat="'+escape(c.casefold(),quote=True)+'" aria-pressed="false">'+escape(c)+'</button>' for c in cats)
+    if any(i['format']=='pdf' for i in entries):pills+='<button class="rh-pill" type="button" data-rh-cat="pdf" aria-pressed="false">PDF</button>'
+    featured=''.join(deck_card(item,i) for i,item in enumerate(entries[:3]))
+    latest=''.join(latest_row(item) for item in entries[:5])
     empty='<div class="articles-empty"><span class="empty-mark" aria-hidden="true">¶</span><h2>The reading room is open.</h2><p>New articles will be collected here as they are shared. Come back for writing on language, education and research.</p></div>'
     index=site/'articles/index.html';html=index.read_text();html=re.sub(r'<!-- ARTICLE_LIST_START -->.*?<!-- ARTICLE_LIST_END -->',lambda m:'<!-- ARTICLE_LIST_START -->'+(''.join(rows) or empty)+'<!-- ARTICLE_LIST_END -->',html,flags=re.S)
+    for key,val in (('PILLS',pills),('FEATURED',featured),('LATEST',latest)):
+        html=re.sub(r'<!-- RH_'+key+r'_START -->.*?<!-- RH_'+key+r'_END -->',lambda m:'<!-- RH_'+key+'_START -->'+val+'<!-- RH_'+key+'_END -->',html,flags=re.S)
     html=re.sub(r'(<p id="article-count"[^>]*>).*?(</p>)',lambda m:m[1]+str(len(entries))+(' piece' if len(entries)==1 else ' pieces')+m[2],html)
     index.write_text(html);(site/'articles/catalog.json').write_text(json.dumps(entries,indent=2,ensure_ascii=False)+'\n')
     sitemap=site/'sitemap.xml'

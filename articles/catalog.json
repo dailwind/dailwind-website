@@ -1,5 +1,17 @@
 [
   {
+    "title": "Universities Without the Word ‘University’: Preserving History or Reconsidering Academic Identity?",
+    "author": "Dr Adnan Tahir",
+    "date": "2026-11-25",
+    "summary": "On Punjab’s decision to restore the historical college names of six public universities, and how heritage and university status could both be preserved.",
+    "category": "Higher education",
+    "format": "md",
+    "slug": "universities-without-the-word-university-37028795",
+    "url": "read/universities-without-the-word-university-37028795.html",
+    "file": "uploads/universities-without-the-word-university.md",
+    "minutes": 5
+  },
+  {
     "title": "Where Moon is You",
     "author": "Arslan",
     "date": "2026-11-03",
@@ -8,7 +20,8 @@
     "format": "md",
     "slug": "where-moon-is-you-e147fadc",
     "url": "read/where-moon-is-you-e147fadc.html",
-    "file": "uploads/where-moon-is-you.md"
+    "file": "uploads/where-moon-is-you.md",
+    "minutes": 1
   },
   {
     "title": "I TOLD YOU IN THE START",
@@ -19,7 +32,8 @@
     "format": "md",
     "slug": "i-told-you-in-the-start-e183245b",
     "url": "read/i-told-you-in-the-start-e183245b.html",
-    "file": "uploads/i-told-you-in-the-start.md"
+    "file": "uploads/i-told-you-in-the-start.md",
+    "minutes": 1
   },
   {
     "title": "The Wheat-Hued Girl",
@@ -33,7 +47,8 @@
     "translation_note": "English translation from Urdu, prepared with AI assistance. Authorship remains with the original writer.",
     "slug": "the-wheat-hued-girl-add558ef",
     "url": "read/the-wheat-hued-girl-add558ef.html",
-    "file": "uploads/the-wheat-hued-girl.md"
+    "file": "uploads/the-wheat-hued-girl.md",
+    "minutes": 6
   },
   {
     "title": "The Knock",
@@ -47,7 +62,8 @@
     "translation_note": "English translation from Urdu, prepared with AI assistance. Authorship remains with the original writer.",
     "slug": "the-knock-36e38fb7",
     "url": "read/the-knock-36e38fb7.html",
-    "file": "uploads/the-knock.md"
+    "file": "uploads/the-knock.md",
+    "minutes": 1
   },
   {
     "title": "Old Age",
@@ -61,7 +77,8 @@
     "translation_note": "English translation from Urdu, prepared with AI assistance. Authorship remains with the original writer.",
     "slug": "old-age-a01ef19f",
     "url": "read/old-age-a01ef19f.html",
-    "file": "uploads/old-age.md"
+    "file": "uploads/old-age.md",
+    "minutes": 1
   },
   {
     "title": "LinguaX Arc: A Corpus Linguistics Toolkit in Your Pocket",

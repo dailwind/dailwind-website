@@ -66,7 +66,7 @@
   });
   // Bubbles drift a little with the mouse (depth effect).
   var stage = root.querySelector('.show-stage');
-  if (stage && window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (stage) {
     stage.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       var r = stage.getBoundingClientRect();

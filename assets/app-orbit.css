@@ -120,11 +120,11 @@ body:has(.app-show) .app-show~*{position:relative}
 
 /* app chips */
 .show-picks{position:relative;z-index:5;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:-34px auto 0;padding:0 14px}
-.ps-pick{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 16px 0 6px;border:1px solid rgba(0,0,0,.07);border-radius:999px;background:rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(0,0,0,.06);cursor:pointer;color:#6e6e73;font-size:13.5px;font-weight:600;transition:transform .25s,box-shadow .25s,color .25s,background .25s}
-.ps-pick img{width:34px;height:34px;border-radius:10px;opacity:.75;transition:opacity .25s}
+.ps-pick{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 16px 0 5px;border:1px solid rgba(0,0,0,.07);border-radius:999px;background:rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(0,0,0,.06);cursor:pointer;color:#6e6e73;font-size:13.5px;font-weight:600;transition:transform .25s,box-shadow .25s,color .25s,background .25s}
+.ps-pick img{width:34px;height:34px;border-radius:50%;object-fit:cover;opacity:.75;transition:opacity .25s,transform .35s cubic-bezier(.2,1.4,.4,1)}
 .ps-pick:hover{transform:translateY(-2px);color:#1d1d1f}
 .ps-pick.is-on{color:#fff;background:var(--accent);border-color:transparent;box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 40%,transparent)}
-.ps-pick.is-on img{opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.ps-pick.is-on img{opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.9);transform:rotate(-8deg) scale(1.05)}
 .ps-pick:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 /* home header: links sit in one soft pill, the current page and Contact use the app colour */
@@ -164,8 +164,10 @@ body:has(.app-show) .app-show~*{position:relative}
  .ps-pick.is-on{padding-right:14px}
  .ps-pick.is-on span{max-width:160px;margin-left:8px}
 }
+/* Many desktops (Windows "Animation effects" off) report reduced motion; the hero still animates
+   there, gently: only the big floating moves are calmed. */
 @media (prefers-reduced-motion:reduce){
- .show-hand,.show-glow,.show-fog i,.show-bubble-in,.show-orb::before,.show-cta::after,.show-copy h2 .w,.show-new,.show-ctas,.show-copy .banner-tagline{animation:none!important}
- .show-bset.is-on .show-bubble{animation:none;opacity:1}
- .ps-slide{transform:none!important}.ps-icon,.ps-shots img{animation:none!important}
+ .show-hand{animation:shHandIn 1.1s .2s cubic-bezier(.16,.84,.24,1) both}
+ .show-bubble-in{animation-duration:9s}
 }
+
