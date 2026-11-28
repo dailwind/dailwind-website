@@ -127,7 +127,7 @@
     if (b) copy(+b.getAttribute('data-i'), b);
   });
 
-  // Button in the tool's header; a floating button if the page has no header.
+  // Button where the page asks for it ([data-cite-here]), else in the tool's header; a floating button if the page has no header.
   var btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'dw-cite-open';
@@ -135,7 +135,7 @@
   btn.innerHTML = '<span aria-hidden="true">&#10077;</span> Cite';
   btn.title = 'Cite this tool';
   btn.addEventListener('click', open);
-  var end = document.querySelector('.dsh-local-end') || document.querySelector('.dw-site-header .dsh-end');
+  var end = document.querySelector('[data-cite-here]') || document.querySelector('.dsh-local-end') || document.querySelector('.dw-site-header .dsh-end');
   var header = document.querySelector('body > header, header');
   if (end) {
     end.appendChild(btn);
