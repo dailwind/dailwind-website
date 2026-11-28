@@ -3,8 +3,8 @@
    glowing orbs around it and a soft coloured fog at the bottom. The accent colour follows the
    app on the screen (Owl green, LinguaX blue, MedQuiz pink) and also tints the header.
    File name kept for cache history; built by publishing/build_apps.py, driven by app-orbit.js. */
-@property --show-accent{syntax:"<color>";inherits:true;initial-value:#16a34a}
-html:has(.app-show){--show-accent:#16a34a;transition:--show-accent 1.2s ease}
+/* one fixed colour (LinguaX blue) for the whole home page — no colour changes while apps rotate */
+html:has(.app-show){--show-accent:#2563eb}
 body:has(.app-show){background:
  radial-gradient(38% 40% at 0% 12%,color-mix(in srgb,var(--show-accent) 16%,transparent),transparent 72%) no-repeat,
  radial-gradient(36% 42% at 100% 24%,color-mix(in srgb,var(--show-accent) 14%,transparent),transparent 72%) no-repeat,
@@ -89,7 +89,7 @@ body:has(.app-show) .app-show~*{position:relative}
 
 /* chat-like bubbles with orbs */
 .show-bubbles{position:absolute;inset:0;z-index:3;pointer-events:none}
-.show-bset{position:absolute;inset:0}
+.show-bset{position:absolute;inset:0;--accent:var(--show-accent)!important}
 .show-bubble{position:absolute;opacity:0;translate:calc(var(--px,0)*var(--depth,14px)) calc(var(--py,0)*var(--depth,14px));transition:translate .5s ease-out}
 .show-bubble.b1{left:calc(50% - 470px);top:16%;--depth:22px}
 .show-bubble.b2{left:calc(50% + 200px);top:38%;--depth:-18px}
@@ -123,9 +123,9 @@ body:has(.app-show) .app-show~*{position:relative}
 .ps-pick{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 16px 0 5px;border:1px solid rgba(0,0,0,.07);border-radius:999px;background:rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(0,0,0,.06);cursor:pointer;color:#6e6e73;font-size:13.5px;font-weight:600;transition:transform .25s,box-shadow .25s,color .25s,background .25s}
 .ps-pick img{width:34px;height:34px;border-radius:50%;object-fit:cover;opacity:.75;transition:opacity .25s,transform .35s cubic-bezier(.2,1.4,.4,1)}
 .ps-pick:hover{transform:translateY(-2px);color:#1d1d1f}
-.ps-pick.is-on{color:#fff;background:var(--accent);border-color:transparent;box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 40%,transparent)}
+.ps-pick.is-on{color:#fff;background:var(--show-accent);border-color:transparent;box-shadow:0 10px 26px color-mix(in srgb,var(--show-accent) 40%,transparent)}
 .ps-pick.is-on img{opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.9);transform:rotate(-8deg) scale(1.05)}
-.ps-pick:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ps-pick:focus-visible{outline:3px solid var(--show-accent);outline-offset:3px}
 
 /* home header: links sit in one soft pill, the current page and Contact use the app colour */
 @media(min-width:901px){

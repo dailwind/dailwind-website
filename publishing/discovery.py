@@ -47,9 +47,9 @@ PAGES={
  'qualitative-coder/index.html':("Qualitative Coder for Survey & Interview Responses | Dailwind","Code open-ended survey answers or interview excerpts with your own codebook, keyword suggestions, memos, co-occurrence and Cohen's kappa. Saved only in your browser."),
  'linguax-arc/index.html':('LinguaX Arc: Offline Android Corpus Toolkit | Dailwind','Discover LinguaX Arc for Android: offline concordance, collocations, word frequencies and visual text analysis. Explore real app screenshots and features.'),
  'pmc/index.html':('Pakistan Medical Corpus (PMC): Medical Discourse Research | Dailwind','Explore Pakistan Medical Corpus, a medical-discourse research project. Free and open to everyone: analyze the published texts in your browser, no account needed.'),
- 'articles/index.html':('Reading Room: Poetry, Fiction, Essays & Research | Dailwind','Read poetry, short fiction, essays, research and teaching perspectives from the Dailwind community. Find writing by title, author or topic.'),
+ 'journals/index.html':('Dailwind Journals: Poetry, Fiction, Essays & Research','Read poetry, short fiction, essays, research and teaching perspectives from the Dailwind community. Find writing by title, author or topic.'),
  'arslan-tahir/index.html':('Arslan Tahir: Researcher, Educator & Developer | Dailwind','Meet Arslan Tahir, the researcher, educator and software developer behind Dailwind App Studio. Explore his work in language, teaching and research software.'),
- 'privacy.html':('Privacy Policy | Dailwind','How Dailwind App Studio handles browsing, local preferences, cookies, browser toolkits, LinguaX Arc files, the PMC workspace and the Reading Room.'),
+ 'privacy.html':('Privacy Policy | Dailwind','How Dailwind App Studio handles browsing, local preferences, cookies, browser toolkits, LinguaX Arc files, the PMC workspace and Dailwind Journals.'),
  'terms.html':('Terms & Conditions | Dailwind','Terms for using Dailwind App Studio: website use, content ownership, software licences, research use, the PMC workspace, paid services and shared articles.'),
  'corpus-toolkit/coverage.html':('Corpus Toolkit Features, Methods & Limits | Dailwind','See what Dailwind Corpus Toolkit supports: concordance, a CQL subset, word lists, n-grams, statistics and exports, with documented methods and current limits.'),
  'toolkit/linguistics/methods.html':('Research Lab Methods: TTR, Entropy & Tagging | Dailwind','How Dailwind Research Labs calculate lexical diversity, entropy, MATTR and sentence boundaries, plus the scope and limits of the English tagging models.'),
@@ -155,7 +155,7 @@ def add_progress_ui(text,route,slugs):
  if route!=slug+'/index.html' or slug not in slugs or slug in {'pmc','mat-cleaner'} or 'progress-ui.js' in text:return text
  return text.replace('</head>','<script defer src="../assets/progress-ui.js"></script></head>',1)
 
-SITE_NAV=[('../','Home'),('../toolkits/','Toolkits'),('../apps/','Apps'),('../pmc/','PMC'),('../articles/','Reading Room'),('../arslan-tahir/','About'),('../contact.html','Contact')]
+SITE_NAV=[('../','Home'),('../toolkits/','Toolkits'),('../apps/','Apps'),('../pmc/','PMC'),('../journals/','Journals'),('../arslan-tahir/','About'),('../contact.html','Contact')]
 def add_site_header(text,route,slugs):
  # Every toolkit uses the website's own top bar: D logo, site links (computers), Cite and one close (✕) button.
  slug=route.split('/')[0]
@@ -215,7 +215,7 @@ def apply_discovery(root):
  root=Path(root);catalog={}
  tools=cite_tools(root)
  app=app_catalog(root);app_slugs={i['slug'] for i in app}
- if (root/'articles/catalog.json').exists():catalog={item['slug']:item for item in json.loads((root/'articles/catalog.json').read_text())}
+ if (root/'journals/catalog.json').exists():catalog={item['slug']:item for item in json.loads((root/'journals/catalog.json').read_text())}
  urls=set()
  for path in sorted(root.rglob('*.html')):
   route=path.relative_to(root).as_posix();text=path.read_text()
@@ -223,7 +223,7 @@ def apply_discovery(root):
    text=re.sub(r'(<link[^>]*rel="canonical"[^>]*href=")[^"]*',r'\1https://dailwind.com/corpus-toolkit/coverage.html',text,count=1)
    # The legacy copy has no canonical link; point it at the maintained page so it is not indexed twice.
    if not re.search(r'<link[^>]*rel="canonical"',text):text=text.replace('</head>','<link rel="canonical" href="https://dailwind.com/corpus-toolkit/coverage.html"></head>',1)
-  text=re.sub(r'(<a\b[^>]*href="[^"]*(?:articles/|articles\.html)"[^>]*>)Articles(</a>)',r'\1Reading Room\2',text)
+  text=re.sub(r'(<a\b[^>]*href="[^"]*(?:journals/|articles\.html)"[^>]*>)(?:Articles|Reading Room)(</a>)',r'\1Journals\2',text)
   text=add_citation(text,route,tools)
   text=add_app_embed(text,route,app_slugs)
   text=add_subtitle_support(text,route,app_slugs)
@@ -249,19 +249,19 @@ def apply_discovery(root):
   if not robots:raise ValueError('Missing <meta name="robots"> in '+route)
   private='noindex' in robots[1].lower();alias=primary!=route
   if alias and not private:raise ValueError('Alias/redirect page must be noindex: '+route)
-  if not private and not alias:urls.add((m['url'],lastmod(root,route,catalog.get(path.stem) if route.startswith('articles/read/') else None)))
-  if primary=='articles/index.html':name='Reading Room'
+  if not private and not alias:urls.add((m['url'],lastmod(root,route,catalog.get(path.stem) if route.startswith('journals/read/') else None)))
+  if primary=='journals/index.html':name='Dailwind Journals'
   elif primary=='pmc/index.html':name='Pakistan Medical Corpus (PMC)'
   elif primary=='index.html':name='Dailwind App Studio'
   else:name=m['title'].split(' | ')[0]
   founder={'@type':'Person','@id':ORIGIN+'/arslan-tahir/#person','name':'Arslan Tahir','url':ORIGIN+'/arslan-tahir/','jobTitle':'Founder, Dailwind App Studio'}
   org={'@type':'Organization','@id':ORIGIN+'/#organization','name':'Dailwind App Studio','alternateName':['Dailwind Studios','Dailwind Studio','Dailwind'],'description':'Dailwind App Studio (formerly Dailwind Studios) is an independent software studio founded by Arslan Tahir. It builds research tools for corpus linguistics and text analysis, browser-based writing, PDF and image utilities, and Android apps including LinguaX Arc and Owl Files Saver.','url':ORIGIN+'/','logo':{'@type':'ImageObject','url':ORIGIN+'/assets/favicon-v890-512.png','width':512,'height':512},'email':'arslan@dailwind.com','founder':founder,'sameAs':['https://play.google.com/store/apps/dev?id=6939621632495024352','https://github.com/dailwind']}
   website={'@type':'WebSite','@id':ORIGIN+'/#website','name':'Dailwind App Studio','url':ORIGIN+'/','publisher':{'@id':org['@id']}}
-  page={'@type':'CollectionPage' if primary in {'articles/index.html','toolkits/index.html','apps/index.html'} else 'WebPage','@id':m['url']+'#page','url':m['url'],'name':name,'description':m['description'],'isPartOf':{'@id':website['@id']},'inLanguage':'en'}
+  page={'@type':'CollectionPage' if primary in {'journals/index.html','toolkits/index.html','apps/index.html'} else 'WebPage','@id':m['url']+'#page','url':m['url'],'name':name,'description':m['description'],'isPartOf':{'@id':website['@id']},'inLanguage':'en'}
   graph=[org,website,page]
   if route.split('/')[0] in TOOLS and route.endswith('/index.html'):
    page['mainEntity']={'@type':'SoftwareApplication','name':name,'applicationCategory':'EducationalApplication','operatingSystem':'Web browser','url':m['url'],'description':m['description'],'isAccessibleForFree':route!='mat-cleaner/index.html'}
-  if route.startswith('articles/read/'):
+  if route.startswith('journals/read/'):
    item=catalog.get(path.stem)
    if item:
     work={'@type':'Article' if item['format']=='pdf' else 'CreativeWork','name':item['title'],'headline':item['title'],'description':item['summary'],'url':m['url'],'genre':item['category'],'publisher':{'@id':org['@id']},'inLanguage':'en'}
@@ -270,8 +270,8 @@ def apply_discovery(root):
     page['mainEntity']=work
   if not private and primary!='index.html':
    crumbs=[{'@type':'ListItem','position':1,'name':'Home','item':ORIGIN+'/'}]
-   parent='Reading Room' if route.startswith('articles/read/') else 'Toolkits' if route.split('/')[0] in TOOLS else None
-   if parent:crumbs.append({'@type':'ListItem','position':2,'name':parent,'item':ORIGIN+('/articles/' if parent=='Reading Room' else '/toolkits/')})
+   parent='Dailwind Journals' if route.startswith('journals/read/') else 'Toolkits' if route.split('/')[0] in TOOLS else None
+   if parent:crumbs.append({'@type':'ListItem','position':2,'name':parent,'item':ORIGIN+('/journals/' if parent=='Dailwind Journals' else '/toolkits/')})
    crumbs.append({'@type':'ListItem','position':len(crumbs)+1,'name':name,'item':m['url']})
    graph.append({'@type':'BreadcrumbList','itemListElement':crumbs})
   text=re.sub(r'<script\b[^>]*data-dailwind-discovery[^>]*>.*?</script>','',text,flags=re.S)

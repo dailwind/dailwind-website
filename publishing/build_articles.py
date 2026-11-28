@@ -1,4 +1,4 @@
-"""Build a static reading room from articles/uploads. Python standard library only."""
+"""Build a static journals from articles/uploads. Python standard library only."""
 from pathlib import Path
 from html import escape
 from urllib.parse import quote,urlsplit
@@ -95,17 +95,17 @@ def slug_for(path):
     return (slug or 'article')+'-'+hashlib.sha256(path.name.encode()).hexdigest()[:8]
 
 def page_title(meta):
-    # One pattern for every article: "Title by Author: Category | Dailwind Reading Room",
+    # One pattern for every article: "Title by Author: Category | Dailwind Journals",
     # dropping the author, then the category, to stay near 60 characters. The brand is always kept.
     title=meta['title'];author=meta.get('author','');category=meta.get('category','')
     category=' '.join(w[:1].upper()+w[1:] for w in category.split())
-    brand=' | Dailwind Reading Room'
+    brand=' | Dailwind Journals'
     options=[title+' by '+author+': '+category+brand if author and category else '',title+': '+category+brand if category else '',title+brand]
     return next((o for o in options if o and len(o)<=62),title+brand)
 
 def meta_description(meta,summary):
     if len(summary)>=120:return summary
-    extra=(' By '+meta['author']+',' if meta.get('author') else '')+' free to read in the Dailwind Reading Room.'
+    extra=(' By '+meta['author']+',' if meta.get('author') else '')+' free to read in the Dailwind Journals.'
     return summary+extra if len(summary+extra)<=165 else summary
 
 # ---- Reading Room v2 (Nov 2026, "News Hub" style): covers, avatars and cards ----
@@ -141,7 +141,7 @@ def reading(item):return 'PDF' if item.get('format')=='pdf' else str(item.get('m
 def head(item,url,tag='h3'):
     when=item.get('date') or ''
     return ('<header class="rh-card-head">'+avatar(item)+'<div class="rh-who"><b>'+escape(item.get('author') or 'Dailwind')+'</b>'
-            +('<time datetime="'+escape(when,quote=True)+'" data-rh-ago>'+nice_date(when)+'</time>' if when else '<span>Reading Room</span>')+'</div>'
+            +('<time datetime="'+escape(when,quote=True)+'" data-rh-ago>'+nice_date(when)+'</time>' if when else '<span>Dailwind Journals</span>')+'</div>'
             '<a class="rh-circle rh-go" href="'+url+'" tabindex="-1" aria-hidden="true"></a></header>'
             '<'+tag+' class="rh-title"><a href="'+url+'">'+escape(item['title'])+'</a></'+tag+'>')
 def card(item):
@@ -162,8 +162,14 @@ def latest_row(item):
     url=escape(item['url'],quote=True)
     return ('<a class="rh-mini" href="'+url+'">'+cover(item,'rh-cover rh-cover-sm')+'<span><b>'+escape(item['title'])+'</b><small>'+escape(item.get('author') or 'Dailwind')+' · '+reading(item)+'</small></span></a>')
 
+MOVED='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\' \'wasm-unsafe-eval\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\'; media-src \'self\' blob:; connect-src \'self\'; worker-src \'self\'; frame-src \'self\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0;url=journals/"><title>Moved: Dailwind Journals | Dailwind App Studio</title><meta name="description" content="This page has moved to Dailwind Journals on Dailwind App Studio."><link rel="canonical" href="https://dailwind.com/journals/"><script src="assets/redirect.js"></script></head><body><main><h1>This page has moved</h1><p><a href="journals/">Continue to Dailwind Journals</a></p></main></body></html>\n'
+def moved(url,canonical,name,up):
+    return (MOVED.replace('url=journals/','url='+url).replace('href="https://dailwind.com/journals/"','href="'+escape(canonical,quote=True)+'"')
+            .replace('src="assets/redirect.js"','src="'+up+'assets/redirect.js"').replace('href="journals/"','href="'+escape(url,quote=True)+'"')
+            .replace('Moved: Dailwind Journals','Moved: '+escape(name)).replace('moved to Dailwind Journals','moved to '+escape(name)+' in Dailwind Journals'))
+
 def build(site,template):
-    source=site/'articles/uploads';read=site/'articles/read';source.mkdir(parents=True,exist_ok=True)
+    source=site/'journals/uploads';read=site/'journals/read';source.mkdir(parents=True,exist_ok=True)
     shell=template.read_text();entries=[];pages=[]
     for path in sorted(source.iterdir()):
         if path.is_symlink():raise ValueError('Article sources must be ordinary files, not links.')
@@ -185,8 +191,8 @@ def build(site,template):
         if meta['category'].casefold() in {'poetry','poem','poems'}:body='<div class="poem-body">'+body+'</div>'
         body=''.join(notices)+body
         byline=' · '.join(filter(None,[escape(meta['author']),escape(meta['date']),{'md':'Online reading','txt':'Text','pdf':'PDF'}[meta['format']]]))
-        summary=meta['summary'] or ('A shared PDF document.' if meta['format']=='pdf' else 'An article from the Dailwind App Studio reading room.')
-        mapping={'__ARTICLE_PAGE_TITLE__':escape(page_title(meta),quote=True),'__ARTICLE_META_DESCRIPTION__':escape(meta_description(meta,summary),quote=True),'__ARTICLE_TITLE__':escape(meta['title'],quote=True),'__ARTICLE_DESCRIPTION__':escape(meta['summary'] or ('A shared PDF document.' if meta['format']=='pdf' else 'An article from the Dailwind App Studio reading room.'),quote=True),'__ARTICLE_CATEGORY__':escape(meta['category']),'__ARTICLE_BYLINE__':byline,'__ARTICLE_SLUG__':slug,'__ARTICLE_BODY__':body,'__ARTICLE_COVER__':cover(meta,'rh-cover rh-cover-hero'),'__ARTICLE_AVATAR__':avatar(meta),'__ARTICLE_AUTHOR__':escape(meta['author'] or 'Dailwind'),'__ARTICLE_DATE__':escape(meta['date'],quote=True),'__ARTICLE_DATE_TEXT__':nice_date(meta['date']) or 'Reading Room','__ARTICLE_READING__':reading(meta),'__ARTICLE_URL__':escape(meta['url'],quote=True)}
+        summary=meta['summary'] or ('A shared PDF document.' if meta['format']=='pdf' else 'An article from the Dailwind App Studio journals.')
+        mapping={'__ARTICLE_PAGE_TITLE__':escape(page_title(meta),quote=True),'__ARTICLE_META_DESCRIPTION__':escape(meta_description(meta,summary),quote=True),'__ARTICLE_TITLE__':escape(meta['title'],quote=True),'__ARTICLE_DESCRIPTION__':escape(meta['summary'] or ('A shared PDF document.' if meta['format']=='pdf' else 'An article from the Dailwind App Studio journals.'),quote=True),'__ARTICLE_CATEGORY__':escape(meta['category']),'__ARTICLE_BYLINE__':byline,'__ARTICLE_SLUG__':slug,'__ARTICLE_BODY__':body,'__ARTICLE_COVER__':cover(meta,'rh-cover rh-cover-hero'),'__ARTICLE_AVATAR__':avatar(meta),'__ARTICLE_AUTHOR__':escape(meta['author'] or 'Dailwind'),'__ARTICLE_DATE__':escape(meta['date'],quote=True),'__ARTICLE_DATE_TEXT__':nice_date(meta['date']) or 'Dailwind Journals','__ARTICLE_READING__':reading(meta),'__ARTICLE_URL__':escape(meta['url'],quote=True)}
         page=re.sub(r'__ARTICLE_(?:PAGE_TITLE|META_DESCRIPTION|TITLE|DESCRIPTION|CATEGORY|BYLINE|SLUG|BODY|COVER|AVATAR|AUTHOR|DATE_TEXT|DATE|READING|URL)__',lambda m:mapping[m[0]],shell)
         pages.append((slug+'.html',page));entries.append(meta)
     entries.sort(key=lambda e:(e['date'],e['title'].casefold()),reverse=True)
@@ -194,6 +200,12 @@ def build(site,template):
     if read.exists():shutil.rmtree(read)
     read.mkdir(parents=True)
     for name,html in pages:(read/name).write_text(html)
+    # Old addresses (/articles/...) keep working: small "moved" pages that forward to /journals/.
+    old=site/'articles'
+    if old.exists():shutil.rmtree(old)
+    (old/'read').mkdir(parents=True)
+    (old/'index.html').write_text(moved('../journals/','https://dailwind.com/journals/','Dailwind Journals','../'))
+    for meta in entries:(old/'read'/(meta['slug']+'.html')).write_text(moved('../../journals/'+meta['url'],'https://dailwind.com/journals/'+meta['url'],meta['title'],'../../'))
     rows=[card(item) for item in entries]
     cats=[]
     for item in entries:
@@ -203,22 +215,22 @@ def build(site,template):
     if any(i['format']=='pdf' for i in entries):pills+='<button class="rh-pill" type="button" data-rh-cat="pdf" aria-pressed="false">PDF</button>'
     featured=''.join(deck_card(item,i) for i,item in enumerate(entries[:3]))
     latest=''.join(latest_row(item) for item in entries[:5])
-    empty='<div class="articles-empty"><span class="empty-mark" aria-hidden="true">¶</span><h2>The reading room is open.</h2><p>New articles will be collected here as they are shared. Come back for writing on language, education and research.</p></div>'
-    index=site/'articles/index.html';html=index.read_text();html=re.sub(r'<!-- ARTICLE_LIST_START -->.*?<!-- ARTICLE_LIST_END -->',lambda m:'<!-- ARTICLE_LIST_START -->'+(''.join(rows) or empty)+'<!-- ARTICLE_LIST_END -->',html,flags=re.S)
+    empty='<div class="articles-empty"><span class="empty-mark" aria-hidden="true">¶</span><h2>The journals is open.</h2><p>New articles will be collected here as they are shared. Come back for writing on language, education and research.</p></div>'
+    index=site/'journals/index.html';html=index.read_text();html=re.sub(r'<!-- ARTICLE_LIST_START -->.*?<!-- ARTICLE_LIST_END -->',lambda m:'<!-- ARTICLE_LIST_START -->'+(''.join(rows) or empty)+'<!-- ARTICLE_LIST_END -->',html,flags=re.S)
     for key,val in (('PILLS',pills),('FEATURED',featured),('LATEST',latest)):
         html=re.sub(r'<!-- RH_'+key+r'_START -->.*?<!-- RH_'+key+r'_END -->',lambda m:'<!-- RH_'+key+'_START -->'+val+'<!-- RH_'+key+'_END -->',html,flags=re.S)
     html=re.sub(r'(<p id="article-count"[^>]*>).*?(</p>)',lambda m:m[1]+str(len(entries))+(' piece' if len(entries)==1 else ' pieces')+m[2],html)
-    index.write_text(html);(site/'articles/catalog.json').write_text(json.dumps(entries,indent=2,ensure_ascii=False)+'\n')
+    index.write_text(html);(site/'journals/catalog.json').write_text(json.dumps(entries,indent=2,ensure_ascii=False)+'\n')
     sitemap=site/'sitemap.xml'
     if sitemap.exists():
         ns={'m':'http://www.sitemaps.org/schemas/sitemap/0.9'};ET.register_namespace('',ns['m']);tree=ET.parse(sitemap);root=tree.getroot();base=None
         for node in list(root):
             loc=node.find('m:loc',ns)
             if loc is None:continue
-            if base is None:base=loc.text.split('/articles/')[0] if '/articles/' in loc.text else urlsplit(loc.text).scheme+'://'+urlsplit(loc.text).netloc
-            if '/articles/read/' in loc.text:root.remove(node)
+            if base is None:base=loc.text.split('/journals/')[0] if '/journals/' in loc.text else urlsplit(loc.text).scheme+'://'+urlsplit(loc.text).netloc
+            if '/journals/read/' in loc.text:root.remove(node)
         for entry in entries:
-            node=ET.SubElement(root,'{'+ns['m']+'}url');ET.SubElement(node,'{'+ns['m']+'}loc').text=(base or 'https://dailwind.com')+'/articles/'+entry['url']
+            node=ET.SubElement(root,'{'+ns['m']+'}url');ET.SubElement(node,'{'+ns['m']+'}loc').text=(base or 'https://dailwind.com')+'/journals/'+entry['url']
             if re.fullmatch(r'\d{4}-\d{2}-\d{2}',entry.get('date') or ''):ET.SubElement(node,'{'+ns['m']+'}lastmod').text=entry['date']
         tree.write(sitemap,encoding='unicode',xml_declaration=True)
     print(f'Articles built: {len(entries)}; no manual catalog editing required.')

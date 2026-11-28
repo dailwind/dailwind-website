@@ -26,7 +26,7 @@ def page_metadata(text, route):
     title=names.get(route,title)
     description=p.description.strip() or 'Research tools, writing and software from Dailwind App Studio.'
     return {'title':title,'description':description,'url':p.canonical or 'https://dailwind.com/'+route,
-            'type':'article' if route.startswith('articles/read/') else 'website'}
+            'type':'article' if route.startswith('journals/read/') else 'website'}
 
 def font(size, bold=False):
     name='DejaVuSans'+('-Bold' if bold else '')+'.ttf'
