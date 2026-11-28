@@ -87,6 +87,7 @@ def metadata(path):
     result={'title':title[:250],'author':data.get('author','').strip()[:200],'date':when,'summary':data.get('summary','').strip()[:600],'category':data.get('category','Shared reading').strip()[:100],'format':path.suffix.lower()[1:]}
     for key in ('original_title','original_author','translation_note','editorial_note'):
         if data.get(key):result[key]=data[key].strip()[:1200]
+    if isinstance(data.get('section'),str) and data['section'].strip():result['section']=data['section'].strip().casefold()[:40]
     return result,text
 
 def slug_for(path):
@@ -123,9 +124,11 @@ def glyph(item):
     if 'poe' in c:return '\u275d'
     if 'fiction' in c or 'story' in c:return '\u00a7'
     return '\u00b6'
-def cover(item,cls='rh-cover'):
+def cover(item,cls='rh-cover',up='../../'):
     a,b,c=palette(item.get('category'))
-    return ('<div class="'+cls+'" style="--c1:'+a+';--c2:'+b+';--c3:'+c+'" aria-hidden="true"><i class="rh-cover-orb"></i><i class="rh-cover-orb o2"></i>'
+    img=('<img class="rh-cover-img" src="'+up+escape(item['cover'],quote=True)+'" alt="" decoding="async">') if item.get('cover') else ''
+    if img and 'rh-cover-hero' in cls:img+='<img class="rh-cover-book" src="'+up+escape(item['cover'],quote=True)+'" alt="" decoding="async">'
+    return ('<div class="'+cls+(' has-img' if img else '')+'" style="--c1:'+a+';--c2:'+b+';--c3:'+c+'" aria-hidden="true">'+img+'<i class="rh-cover-orb"></i><i class="rh-cover-orb o2"></i>'
             '<span class="rh-cover-glyph">'+glyph(item)+'</span><span class="rh-cover-cat">'+escape(item.get('category') or 'Reading')+'</span>'
             '<span class="rh-cover-title">'+escape(item['title'])+'</span></div>')
 def initials(name):
@@ -168,6 +171,34 @@ def moved(url,canonical,name,up):
             .replace('src="assets/redirect.js"','src="'+up+'assets/redirect.js"').replace('href="journals/"','href="'+escape(url,quote=True)+'"')
             .replace('Moved: Dailwind Journals','Moved: '+escape(name)).replace('moved to Dailwind Journals','moved to '+escape(name)+' in Dailwind Journals'))
 
+# ---- Dailwind Journals library (Nov 2026): a room with a shelf of books, like a reading app ----
+SECTIONS=[('all','Library'),('poetry','Poetry'),('fiction','Fiction'),('essays','Essays & Letters'),('research','Research Papers'),('reviews','Reviews'),('interviews','Interviews'),('art','Art & Photography'),('books','Books')]
+def section_of(item):
+    s=(item.get('section') or '').casefold()
+    if s in dict(SECTIONS):return s
+    c=(item.get('category') or '').casefold()
+    for keys,sec in ((('poe','verse'),'poetry'),(('fiction','story','novel'),'fiction'),(('interview','conversation'),'interviews'),(('art','photo','illustration'),'art'),(('review','app'),'reviews'),(('research','paper','study','corpus','linguistic'),'research'),(('book','excerpt','chapter'),'books')):
+        if any(k in c for k in keys):return sec
+    return 'essays'
+SPINES=[('#151515','#f3efe6','jl-f-didone'),('#f3eee4','#1b1b1b','jl-f-caps'),('#c4353c','#fbe8cf','jl-f-cond'),('#1e2a46','#e8c56a','jl-f-serif'),('#fbfaf6','#151515','jl-f-black'),('#d8a224','#1c1c1c','jl-f-cond'),('#2e4a3b','#efe6d3','jl-f-serif'),('#5b2a4a','#f6dfe8','jl-f-didone')]
+def jl_book(item,i):
+    url=escape(item['url'],quote=True);bg,ink,font=SPINES[i%len(SPINES)]
+    w=(56,48,62,52,66,50,58,54)[i%8];h=(34,36.5,32.5,35,33,37,34.5,35.5)[i%8]
+    search=escape(' '.join([item.get(k,'') for k in ('title','author','summary','category','original_title','original_author')]).casefold(),quote=True)
+    img=('<img src="../'+escape(item['cover'],quote=True)+'" alt="" loading="lazy" decoding="async">') if item.get('cover') else '<i class="jl-cover-art" style="--c1:'+palette(item.get('category'))[0]+';--c2:'+palette(item.get('category'))[1]+'"></i>'
+    return ('<article class="jl-book" data-jl-book data-article-row data-section="'+section_of(item)+'" data-format="'+item['format']+'" data-search="'+search+'" data-author="'+escape(item.get('author') or 'Dailwind',quote=True)+'" data-title="'+escape(item['title'],quote=True)+'" data-url="'+url+'" data-initials="'+escape(initials(item.get('author')),quote=True)+'" style="--spine:'+bg+';--ink:'+ink+';--w:'+str(w)+';--h:'+str(h)+';--i:'+str(i)+'">'
+            '<button class="jl-spine '+font+'" type="button" aria-label="Take out '+escape(item['title'],quote=True)+'"><span class="jl-spine-title">'+escape(item['title'])+'</span><span class="jl-spine-author">'+escape(item.get('author') or 'Dailwind')+'</span><i class="jl-spine-mark" aria-hidden="true">D</i></button>'
+            '<a class="jl-cover" href="'+url+'">'+img+'<span class="jl-cover-shade" aria-hidden="true"></span><span class="jl-cover-kicker">'+escape(dict(SECTIONS)[section_of(item)])+'</span><b class="jl-cover-title">'+escape(item['title'])+'</b><span class="jl-cover-author">'+escape(item.get('author') or 'Dailwind')+'</span><span class="jl-cover-pub">DAILWIND JOURNALS</span></a></article>')
+def jl_row(item):
+    url=escape(item['url'],quote=True)
+    img=('<img src="../'+escape(item['cover'],quote=True)+'" alt="" loading="lazy" decoding="async" width="64" height="96">') if item.get('cover') else '<i class="jl-cover-art" style="--c1:'+palette(item.get('category'))[0]+';--c2:'+palette(item.get('category'))[1]+'"></i>'
+    return ('<a class="jl-row" href="'+url+'" data-jl-row data-section="'+section_of(item)+'">'+img+'<span><small>'+escape(dict(SECTIONS)[section_of(item)])+' · '+reading(item)+'</small><b>'+escape(item['title'])+'</b><em>'+escape(item.get('author') or 'Dailwind')+'</em><span class="jl-row-sum">'+escape(item.get('summary') or '')+'</span></span></a>')
+def jl_nav(entries):
+    counts={k:0 for k,_ in SECTIONS}
+    for e in entries:counts[section_of(e)]+=1
+    counts['all']=len(entries)
+    return ''.join('<button class="jl-nav-item'+(' is-on' if k=='all' else '')+'" type="button" data-jl-section="'+k+'" aria-pressed="'+('true' if k=='all' else 'false')+'"><i class="jl-ic jl-ic-'+k+'" aria-hidden="true"></i><span>'+escape(n)+'</span><em>'+str(counts[k])+'</em></button>' for k,n in SECTIONS)
+
 def build(site,template):
     source=site/'journals/uploads';read=site/'journals/read';source.mkdir(parents=True,exist_ok=True)
     shell=template.read_text();entries=[];pages=[]
@@ -176,6 +207,8 @@ def build(site,template):
         if not path.is_file() or path.name.startswith('.') or path.suffix.lower() not in {'.md','.txt','.pdf'}:continue
         if path.stat().st_size>(50*1024*1024 if path.suffix.lower()=='.pdf' else 5*1024*1024):raise ValueError('Article exceeds publishing size limit: '+path.name)
         meta,text=metadata(path);slug=slug_for(path);meta['slug']=slug;meta['url']='read/'+slug+'.html';meta['file']='uploads/'+quote(path.name)
+        if (site/'assets/journals'/(path.stem+'.avif')).exists():meta['cover']='assets/journals/'+path.stem+'.avif'
+        meta['section']=section_of(meta)
         if path.suffix.lower()=='.pdf':
             with path.open('rb') as f:
                 if not f.read(1024).lstrip().startswith(b'%PDF-'):raise ValueError(f'{path.name} is not a PDF. Export it as PDF first.')
@@ -191,8 +224,8 @@ def build(site,template):
         if meta['category'].casefold() in {'poetry','poem','poems'}:body='<div class="poem-body">'+body+'</div>'
         body=''.join(notices)+body
         byline=' · '.join(filter(None,[escape(meta['author']),escape(meta['date']),{'md':'Online reading','txt':'Text','pdf':'PDF'}[meta['format']]]))
-        summary=meta['summary'] or ('A shared PDF document.' if meta['format']=='pdf' else 'An article from the Dailwind App Studio journals.')
-        mapping={'__ARTICLE_PAGE_TITLE__':escape(page_title(meta),quote=True),'__ARTICLE_META_DESCRIPTION__':escape(meta_description(meta,summary),quote=True),'__ARTICLE_TITLE__':escape(meta['title'],quote=True),'__ARTICLE_DESCRIPTION__':escape(meta['summary'] or ('A shared PDF document.' if meta['format']=='pdf' else 'An article from the Dailwind App Studio journals.'),quote=True),'__ARTICLE_CATEGORY__':escape(meta['category']),'__ARTICLE_BYLINE__':byline,'__ARTICLE_SLUG__':slug,'__ARTICLE_BODY__':body,'__ARTICLE_COVER__':cover(meta,'rh-cover rh-cover-hero'),'__ARTICLE_AVATAR__':avatar(meta),'__ARTICLE_AUTHOR__':escape(meta['author'] or 'Dailwind'),'__ARTICLE_DATE__':escape(meta['date'],quote=True),'__ARTICLE_DATE_TEXT__':nice_date(meta['date']) or 'Dailwind Journals','__ARTICLE_READING__':reading(meta),'__ARTICLE_URL__':escape(meta['url'],quote=True)}
+        summary=meta['summary'] or ('A shared PDF document.' if meta['format']=='pdf' else 'An article from Dailwind Journals.')
+        mapping={'__ARTICLE_PAGE_TITLE__':escape(page_title(meta),quote=True),'__ARTICLE_META_DESCRIPTION__':escape(meta_description(meta,summary),quote=True),'__ARTICLE_TITLE__':escape(meta['title'],quote=True),'__ARTICLE_DESCRIPTION__':escape(meta['summary'] or ('A shared PDF document.' if meta['format']=='pdf' else 'An article from Dailwind Journals.'),quote=True),'__ARTICLE_CATEGORY__':escape(meta['category']),'__ARTICLE_BYLINE__':byline,'__ARTICLE_SLUG__':slug,'__ARTICLE_BODY__':body,'__ARTICLE_COVER__':cover(meta,'rh-cover rh-cover-hero'),'__ARTICLE_AVATAR__':avatar(meta),'__ARTICLE_AUTHOR__':escape(meta['author'] or 'Dailwind'),'__ARTICLE_DATE__':escape(meta['date'],quote=True),'__ARTICLE_DATE_TEXT__':nice_date(meta['date']) or 'Dailwind Journals','__ARTICLE_READING__':reading(meta),'__ARTICLE_URL__':escape(meta['url'],quote=True)}
         page=re.sub(r'__ARTICLE_(?:PAGE_TITLE|META_DESCRIPTION|TITLE|DESCRIPTION|CATEGORY|BYLINE|SLUG|BODY|COVER|AVATAR|AUTHOR|DATE_TEXT|DATE|READING|URL)__',lambda m:mapping[m[0]],shell)
         pages.append((slug+'.html',page));entries.append(meta)
     entries.sort(key=lambda e:(e['date'],e['title'].casefold()),reverse=True)
@@ -206,7 +239,11 @@ def build(site,template):
     (old/'read').mkdir(parents=True)
     (old/'index.html').write_text(moved('../journals/','https://dailwind.com/journals/','Dailwind Journals','../'))
     for meta in entries:(old/'read'/(meta['slug']+'.html')).write_text(moved('../../journals/'+meta['url'],'https://dailwind.com/journals/'+meta['url'],meta['title'],'../../'))
-    rows=[card(item) for item in entries]
+    rows=[jl_row(item) for item in entries]
+    books=''.join(jl_book(item,i) for i,item in enumerate(entries))
+    writers=len({(e.get('author') or '').casefold() for e in entries})
+    minutes=sum((e.get('minutes') or 3) for e in entries)
+    stats='<b data-jl-pieces>'+str(len(entries))+'</b> pieces · <b>'+str(writers)+'</b> writers · <b>'+str(minutes)+'</b> min of reading'
     cats=[]
     for item in entries:
         c=item.get('category') or ''
@@ -215,10 +252,10 @@ def build(site,template):
     if any(i['format']=='pdf' for i in entries):pills+='<button class="rh-pill" type="button" data-rh-cat="pdf" aria-pressed="false">PDF</button>'
     featured=''.join(deck_card(item,i) for i,item in enumerate(entries[:3]))
     latest=''.join(latest_row(item) for item in entries[:5])
-    empty='<div class="articles-empty"><span class="empty-mark" aria-hidden="true">¶</span><h2>The journals is open.</h2><p>New articles will be collected here as they are shared. Come back for writing on language, education and research.</p></div>'
+    empty='<div class="articles-empty"><span class="empty-mark" aria-hidden="true">¶</span><h2>Dailwind Journals is open.</h2><p>New articles will be collected here as they are shared. Come back for writing on language, education and research.</p></div>'
     index=site/'journals/index.html';html=index.read_text();html=re.sub(r'<!-- ARTICLE_LIST_START -->.*?<!-- ARTICLE_LIST_END -->',lambda m:'<!-- ARTICLE_LIST_START -->'+(''.join(rows) or empty)+'<!-- ARTICLE_LIST_END -->',html,flags=re.S)
-    for key,val in (('PILLS',pills),('FEATURED',featured),('LATEST',latest)):
-        html=re.sub(r'<!-- RH_'+key+r'_START -->.*?<!-- RH_'+key+r'_END -->',lambda m:'<!-- RH_'+key+'_START -->'+val+'<!-- RH_'+key+'_END -->',html,flags=re.S)
+    for key,val in (('BOOKS',books),('NAV',jl_nav(entries)),('STATS',stats)):
+        html=re.sub(r'<!-- JL_'+key+r'_START -->.*?<!-- JL_'+key+r'_END -->',lambda m:'<!-- JL_'+key+'_START -->'+val+'<!-- JL_'+key+'_END -->',html,flags=re.S)
     html=re.sub(r'(<p id="article-count"[^>]*>).*?(</p>)',lambda m:m[1]+str(len(entries))+(' piece' if len(entries)==1 else ' pieces')+m[2],html)
     index.write_text(html);(site/'journals/catalog.json').write_text(json.dumps(entries,indent=2,ensure_ascii=False)+'\n')
     sitemap=site/'sitemap.xml'

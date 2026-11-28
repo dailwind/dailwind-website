@@ -9,6 +9,8 @@
     "slug": "universities-without-the-word-university-37028795",
     "url": "read/universities-without-the-word-university-37028795.html",
     "file": "uploads/universities-without-the-word-university.md",
+    "cover": "assets/journals/universities-without-the-word-university.avif",
+    "section": "essays",
     "minutes": 5
   },
   {
@@ -21,6 +23,8 @@
     "slug": "where-moon-is-you-e147fadc",
     "url": "read/where-moon-is-you-e147fadc.html",
     "file": "uploads/where-moon-is-you.md",
+    "cover": "assets/journals/where-moon-is-you.avif",
+    "section": "poetry",
     "minutes": 1
   },
   {
@@ -33,6 +37,8 @@
     "slug": "i-told-you-in-the-start-e183245b",
     "url": "read/i-told-you-in-the-start-e183245b.html",
     "file": "uploads/i-told-you-in-the-start.md",
+    "cover": "assets/journals/i-told-you-in-the-start.avif",
+    "section": "poetry",
     "minutes": 1
   },
   {
@@ -48,6 +54,8 @@
     "slug": "the-wheat-hued-girl-add558ef",
     "url": "read/the-wheat-hued-girl-add558ef.html",
     "file": "uploads/the-wheat-hued-girl.md",
+    "cover": "assets/journals/the-wheat-hued-girl.avif",
+    "section": "fiction",
     "minutes": 6
   },
   {
@@ -63,6 +71,8 @@
     "slug": "the-knock-36e38fb7",
     "url": "read/the-knock-36e38fb7.html",
     "file": "uploads/the-knock.md",
+    "cover": "assets/journals/the-knock.avif",
+    "section": "fiction",
     "minutes": 1
   },
   {
@@ -78,6 +88,8 @@
     "slug": "old-age-a01ef19f",
     "url": "read/old-age-a01ef19f.html",
     "file": "uploads/old-age.md",
+    "cover": "assets/journals/old-age.avif",
+    "section": "fiction",
     "minutes": 1
   },
   {
@@ -90,6 +102,8 @@
     "editorial_note": "The original English PDF is reproduced unchanged. It discusses version 5.0 and records the author’s assessment as of October 2026; release details and plans are retained as written. The author’s relationship to the developer is disclosed in the PDF.",
     "slug": "linguax-arc-a-corpus-linguistics-toolkit-in-your-pocket-8b04e361",
     "url": "read/linguax-arc-a-corpus-linguistics-toolkit-in-your-pocket-8b04e361.html",
-    "file": "uploads/linguax-arc-a-corpus-linguistics-toolkit-in-your-pocket.pdf"
+    "file": "uploads/linguax-arc-a-corpus-linguistics-toolkit-in-your-pocket.pdf",
+    "cover": "assets/journals/linguax-arc-a-corpus-linguistics-toolkit-in-your-pocket.avif",
+    "section": "reviews"
   }
 ]
