@@ -137,6 +137,26 @@ def add_odt_support(text,route,slugs):
  if not re.search(r'<input[^>]*type="file"[^>]*accept="[^"]*(\.txt|\.docx|text/plain)',text):return text
  return text.replace('</head>','<script defer src="../assets/odt-support.js"></script></head>',1)
 
+# Corpus-Toolkit look for every other toolkit (Nov 2026): same canvas, hero, numbered white cards and
+# charcoal buttons, but each toolkit gets its own colour. The page keeps all its own controls and scripts.
+CK_ACCENTS={'case-converter':'#e11d48','corpus-cleaner':'#10b981','file-converter':'#0ea5e9','ai-text-detector':'#8b5cf6','grammar-checker':'#16a34a',
+ 'image-resizer':'#f97316','citation-generator':'#4f46e5','corpus-merger':'#0d9488','english-ocr':'#2563eb','metadata-studio':'#a855f7',
+ 'forensic-compare':'#0f766e','parallel-aligner':'#06b6d4','pdf-tools':'#dc2626','image-converter':'#f59e0b','qualitative-coder':'#c026d3',
+ 'image-tools':'#ec4899','register-profile':'#65a30d','lexical-metrics':'#3b82f6','stylistic-toolkit':'#9333ea','subtitle-corpus':'#f43f5e',
+ 'syntax-explorer':'#7c3aed','morphology-explorer':'#059669','passport-photo-maker':'#0891b2','text-statistics':'#ea580c','readability-studio':'#84cc16',
+ 'sentiment-studio':'#db2777','stylometry-lab':'#6366f1','synonym-explorer':'#ca8a04','text-humanizer':'#d946ef','text-to-speech':'#14b8a6'}
+def add_ck_skin(text,route,slugs):
+ slug=route.split('/')[0]
+ if route!=slug+'/index.html' or slug not in slugs or slug in {'pmc','mat-cleaner','corpus-toolkit'} or 'data-clean-ui' in text:return text
+ if not re.search(r'class="(language-top|prep-top|system-bar)',text):return text
+ acc=CK_ACCENTS.get(slug,'#2563eb')
+ def body(m):
+  tag=m[1]
+  tag=re.sub(r'\bclass="',r'class="ckx ',tag,count=1) if 'class="' in tag else tag[:-1]+' class="ckx">'
+  return tag[:-1]+' data-clean-ui data-ck-skin style="--ck-accent:'+acc+'">'
+ text=re.sub(r'(<body\b[^>]*>)',body,text,count=1,flags=re.I)
+ return text.replace('</head>','<link rel="stylesheet" href="../assets/progress-card.css"><link rel="stylesheet" href="../assets/ck-skin.css?v=1"><script defer src="../assets/ck-skin.js?v=1"></script></head>',1)
+
 def add_step_flow(text,route,slugs):
  # Step-by-step 1 → 2 → 3 progress bar in every toolkit.
  slug=route.split('/')[0]
@@ -230,6 +250,7 @@ def apply_discovery(root):
   text=add_odt_support(text,route,app_slugs)
   text=add_multi_file(text,route,app_slugs)
   text=add_download_clarity(text,route,app_slugs)
+  text=add_ck_skin(text,route,app_slugs)
   text=add_step_flow(text,route,app_slugs)
   text=add_zip_names(text,route,app_slugs)
   text=add_progress_ui(text,route,app_slugs)
