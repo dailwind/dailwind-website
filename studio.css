@@ -184,15 +184,35 @@ body.reading-greek .header,.reading-greek .header{border:0!important;background:
  .header .header-row>.menu-toggle{display:none}
  .header .brand-logo{height:22px!important;width:auto!important}
 }
-/* Header: the full Dailwind logo on the left; the menu links in a white rounded box on the right (computers). */
+/* Header (Nov 2026, Luxevia style): full logo on the left, plain links in the middle,
+   an outlined "Apps" button and a dark "Contact" button on the right. On the home page the
+   bar is see-through so the showcase colours run up behind it; it turns frosted once you scroll. */
 .header .brand-logo{width:auto!important;object-fit:contain}
+.header{transition:background .3s ease,box-shadow .3s ease}
 @media(min-width:901px){
- .header .header-row{display:flex!important;justify-content:space-between!important;align-items:center!important;height:60px!important;min-height:60px!important;padding:0 20px!important}
- .header .brand-logo{height:28px!important}
- .header .header-row>nav{margin:0 0 0 auto!important;width:auto!important;flex:0 0 auto!important;display:flex!important;justify-content:flex-end!important;align-items:center;gap:2px!important;padding:4px!important;background:#fff;border-radius:11px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 0 0 1px rgba(0,0,0,.06)}
- .header nav>a,.header nav>a[aria-current]{display:inline-flex!important;align-items:center;height:36px!important;min-height:36px!important;padding:0 15px!important;border-radius:8px;font-size:13px!important;font-weight:500!important;color:#3a3a40!important;white-space:nowrap;transition:background .2s,color .2s!important}
- .header nav>a:hover{background:#f2f2f6;color:#111!important}
- .header nav>a[aria-current]{color:#0b0b0f!important;font-weight:700!important;background:#f2f2f6}
+ .header .header-row{display:grid!important;grid-template-columns:[brand] minmax(0,1fr) [mid-start] repeat(5,auto) [mid-end] minmax(0,1fr)!important;align-items:center!important;height:76px!important;min-height:76px!important;max-width:1360px!important;margin:0 auto!important;padding:0 32px!important;column-gap:0!important}
+ .header .header-row>.brand{grid-column:1;grid-row:1;justify-self:start}
+ .header .brand-logo{height:30px!important}
+ .header .header-row>nav{display:contents!important}
+ .header nav>a,.header nav>a[aria-current]{grid-row:1;display:inline-flex!important;align-items:center;justify-content:center;height:40px!important;min-height:40px!important;padding:0 clamp(12px,1.6vw,22px)!important;font-size:14.5px!important;font-weight:450!important;letter-spacing:-.01em!important;color:#1d1d1f!important;white-space:nowrap;background:none;border-radius:0;text-decoration:none!important;transition:color .2s,opacity .2s!important}
+ .header nav>a:hover{opacity:.65}
+ .header nav>a[aria-current]{font-weight:650!important}
+ .header nav>a:nth-child(1){grid-column:2}
+ .header nav>a:nth-child(2){grid-column:3}
+ .header nav>a:nth-child(4){grid-column:4}
+ .header nav>a:nth-child(5){grid-column:5}
+ .header nav>a:nth-child(6){grid-column:6}
+ /* right: outlined Apps, dark Contact */
+ .header nav>a:nth-child(3),.header nav>a:nth-child(7){grid-column:7;justify-self:end;height:46px!important;min-height:46px!important;border-radius:12px!important;font-weight:550!important;gap:9px}
+ .header nav>a:nth-child(3){margin-right:134px!important;padding:0 18px!important;border:1px solid rgba(0,0,0,.16)!important;background:rgba(255,255,255,.35)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .header nav>a:nth-child(3)::before{content:"";width:17px;height:17px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6.5' y='2.5' width='11' height='19' rx='2.5'/%3E%3Cpath d='M11 18.5h2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6.5' y='2.5' width='11' height='19' rx='2.5'/%3E%3Cpath d='M11 18.5h2'/%3E%3C/svg%3E") center/contain no-repeat}
+ .header nav>a:nth-child(7){width:122px;padding:0!important;background:#111!important;color:#fff!important;border:1px solid #111!important}
+ .header nav>a:nth-child(7)::after{content:"";width:15px;height:15px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+ .header nav>a:nth-child(3):hover{opacity:1;background:#fff!important}
+ .header nav>a:nth-child(7):hover{opacity:.88}
 }
-@media(min-width:901px) and (max-width:1100px){.header nav>a,.header nav>a[aria-current]{padding:0 10px!important}}
+@media(min-width:901px) and (max-width:1180px){.header nav>a:nth-child(3){margin-right:126px!important;padding:0 14px!important}.header nav>a:nth-child(7){width:114px}.header .header-row{padding:0 20px!important}}
 @media(max-width:900px){.header .brand-logo{height:24px!important}}
+/* home page: see-through bar over the showcase colours; frosted after scrolling */
+.header.home-header:not(.is-scrolled){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.header.is-scrolled{background:rgba(250,250,252,.82)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important;backdrop-filter:saturate(180%) blur(20px)!important;box-shadow:0 1px 0 rgba(0,0,0,.06)!important}

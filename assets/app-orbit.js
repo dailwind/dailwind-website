@@ -22,7 +22,7 @@
     setTimeout(function () { old.classList.remove('is-out'); }, 700);
     slides[i].classList.add('is-on'); slides[i].removeAttribute('aria-hidden');
     picks.forEach(function (p, k) { p.classList.toggle('is-on', k === i); p.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-    root.style.setProperty('--show-accent', accentOf(i));
+    root.style.setProperty('--show-accent', accentOf(i)); document.documentElement.style.setProperty('--show-accent', accentOf(i));
     links(i);
     cur = i;
   }
@@ -58,7 +58,7 @@
     if (t) setTimeout(function () { userPaused = t.getAttribute('aria-pressed') === 'true'; }, 0);
   });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(root);
-  root.style.setProperty('--show-accent', accentOf(0));
+  root.style.setProperty('--show-accent', accentOf(0)); document.documentElement.style.setProperty('--show-accent', accentOf(0));
   links(0);
   schedule();
 })();
