@@ -54,13 +54,15 @@
 @media (max-width:900px){.dsh-local-row{min-height:48px;padding:0 16px}.dw-site-header+.dsh-local .dsh-title{font-size:18px!important}}
 /* One ✕ at a time: while the phone menu is open its own ✕ closes it, so the tool's ✕ steps aside */
 .dsh-menu[aria-expanded=true]~.dsh-close{display:none!important}
-/* Header links in a white pill (computers), as on the website */
+/* Header: the full Dailwind logo on the left; the menu links in a white rounded box on the right, then ✕ */
+.dsh-logo img{height:24px!important;width:auto}
 @media (min-width:901px){
- .dw-site-header{height:56px}
- .dsh-nav{justify-self:center;justify-content:center;gap:2px;padding:4px;background:#fff;border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 0 0 1px rgba(0,0,0,.05)}
- .dsh-nav a{display:inline-flex;align-items:center;height:36px;line-height:1;padding:0 16px;border-radius:999px;font-size:13px;font-weight:500;color:#3a3a40!important;white-space:nowrap;transition:background .2s,color .2s}
+ .dw-site-header{height:60px}
+ .dsh-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .dsh-logo{height:60px}.dsh-logo img{height:28px!important}
+ .dsh-nav{margin-left:auto;justify-content:flex-end;gap:2px;padding:4px;background:#fff;border-radius:11px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 0 0 1px rgba(0,0,0,.06)}
+ .dsh-nav a{display:inline-flex;align-items:center;height:36px;line-height:1;padding:0 15px;border-radius:8px;font-size:13px;font-weight:500;color:#3a3a40!important;white-space:nowrap;transition:background .2s,color .2s}
  .dsh-nav a:hover{background:#f2f2f6;color:#111!important}
- .dsh-nav a[aria-current]{color:#0b0b0f!important;font-weight:700}
- .dsh-logo{height:56px}
+ .dsh-nav a[aria-current]{color:#0b0b0f!important;font-weight:700;background:#f2f2f6}
 }
-@media (min-width:901px) and (max-width:1100px){.dsh-nav a{padding:0 11px}}
+@media (min-width:901px) and (max-width:1100px){.dsh-nav a{padding:0 10px}}

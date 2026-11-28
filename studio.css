@@ -184,12 +184,15 @@ body.reading-greek .header,.reading-greek .header{border:0!important;background:
  .header .header-row>.menu-toggle{display:none}
  .header .brand-logo{height:22px!important;width:auto!important}
 }
-/* Header links in a white pill (computers). The bar itself keeps its original look. */
+/* Header: the full Dailwind logo on the left; the menu links in a white rounded box on the right (computers). */
+.header .brand-logo{width:auto!important;object-fit:contain}
 @media(min-width:901px){
- .header .header-row{height:56px!important;min-height:56px!important}
- .header .header-row>nav{justify-self:center;width:auto!important;display:flex!important;justify-content:center!important;align-items:center;gap:2px!important;padding:4px!important;background:#fff;border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 0 0 1px rgba(0,0,0,.05)}
- .header nav>a,.header nav>a[aria-current]{display:inline-flex!important;align-items:center;height:36px!important;min-height:36px!important;padding:0 16px!important;border-radius:999px;font-size:13px!important;font-weight:500!important;color:#3a3a40!important;white-space:nowrap;transition:background .2s,color .2s!important}
+ .header .header-row{display:flex!important;justify-content:space-between!important;align-items:center!important;height:60px!important;min-height:60px!important;padding:0 20px!important}
+ .header .brand-logo{height:28px!important}
+ .header .header-row>nav{margin:0 0 0 auto!important;width:auto!important;flex:0 0 auto!important;display:flex!important;justify-content:flex-end!important;align-items:center;gap:2px!important;padding:4px!important;background:#fff;border-radius:11px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 0 0 1px rgba(0,0,0,.06)}
+ .header nav>a,.header nav>a[aria-current]{display:inline-flex!important;align-items:center;height:36px!important;min-height:36px!important;padding:0 15px!important;border-radius:8px;font-size:13px!important;font-weight:500!important;color:#3a3a40!important;white-space:nowrap;transition:background .2s,color .2s!important}
  .header nav>a:hover{background:#f2f2f6;color:#111!important}
- .header nav>a[aria-current]{color:#0b0b0f!important;font-weight:700!important}
+ .header nav>a[aria-current]{color:#0b0b0f!important;font-weight:700!important;background:#f2f2f6}
 }
-@media(min-width:901px) and (max-width:1100px){.header nav>a,.header nav>a[aria-current]{padding:0 11px!important}}
+@media(min-width:901px) and (max-width:1100px){.header nav>a,.header nav>a[aria-current]{padding:0 10px!important}}
+@media(max-width:900px){.header .brand-logo{height:24px!important}}
