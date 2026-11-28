@@ -112,3 +112,8 @@ body.tk-dash .toolkit-card-top [class*=badge]+.tkd-go{margin-left:8px}
 @media (prefers-reduced-motion:reduce){.tkd-bar-fill{animation:none}}
 .tkd-recent-clear{flex:none;border:0!important;background:rgba(255,255,255,.1)!important;color:rgba(255,255,255,.8)!important;font-size:12px!important;height:30px!important;min-height:0!important;padding:0 12px!important;border-radius:999px!important;cursor:pointer;box-shadow:none!important}
 .tkd-recent-clear:hover{background:rgba(255,255,255,.18)!important}
+
+/* showcase video at the top of the Toolkits page (a silent 24-second loop) */
+.tk-reel{width:calc(100% - 40px)!important;max-width:1240px!important;margin:22px auto 6px!important}
+.tk-reel-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:30px;background:#f5f4f0;box-shadow:0 30px 60px -40px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.04)}
+@media (max-width:700px){.tk-reel{width:calc(100% - 24px)!important;margin-top:14px!important}.tk-reel-video{border-radius:22px}}
