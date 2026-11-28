@@ -98,7 +98,7 @@ def harden_html(text,path,root,social=None):
         text=re.sub(r'<body\b[^>]*>',workspace_body,text,count=1,flags=re.I)
         text=re.sub(r'<link\b[^>]*\bdata-dailwind-workspace(?:="[^"]*")?[^>]*>','',text,flags=re.I)
         theme=posixpath.relpath('assets/research-workspace.css',posixpath.dirname(route) or '.')
-        text=text.replace('</head>','<link rel="stylesheet" data-dailwind-workspace href="'+theme+'"></head>',1)
+        if 'data-clean-ui' not in text:text=text.replace('</head>','<link rel="stylesheet" data-dailwind-workspace href="'+theme+'"></head>',1)  # pages with their own interface opt out
     # Refresh shared layout fixes on every route, including cached nested pages.
     def stylesheet(m):
         tag=m[0]

@@ -140,7 +140,7 @@ def add_odt_support(text,route,slugs):
 def add_step_flow(text,route,slugs):
  # Step-by-step 1 → 2 → 3 progress bar in every toolkit.
  slug=route.split('/')[0]
- if route!=slug+'/index.html' or slug not in slugs or slug in {'pmc','mat-cleaner'} or 'step-flow.js' in text:return text
+ if route!=slug+'/index.html' or slug not in slugs or slug in {'pmc','mat-cleaner'} or 'step-flow.js' in text or 'data-clean-ui' in text:return text
  return text.replace('</head>','<script defer src="../assets/step-flow.js"></script></head>',1)
 
 def add_zip_names(text,route,slugs):
@@ -187,7 +187,7 @@ def tool_name(text,slug):
 def add_apple_glass(text,route,slugs):
  # Apple-style frosted design on every tool workspace (loaded last so it wins).
  slug=route.split('/')[0]
- if 'apple-glass.css' in text:return text
+ if 'apple-glass.css' in text or 'data-clean-ui' in text:return text  # pages with their own interface opt out
  if route.startswith('apps/') and route.endswith('index.html'):
   depth=route.count('/')
   return text.replace('</head>','<link rel="stylesheet" href="'+'../'*depth+'assets/apple-glass.css"></head>',1)

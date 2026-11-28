@@ -70,7 +70,7 @@ def theme_for(slug):
 
 def add_identity(text, route, slugs):
     slug = route.split('/')[0]
-    if route != slug + '/index.html' or slug not in slugs or slug in SKIP or 'tool-identity' in text:
+    if route != slug + '/index.html' or slug not in slugs or slug in SKIP or 'tool-identity' in text or 'data-clean-ui' in text:
         return text
     m = re.search(r'<body([^>]*)>', text)
     if not m:
