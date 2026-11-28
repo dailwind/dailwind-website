@@ -30,7 +30,12 @@
       "label": "Owl Files Saver demo: share, save and sort files on your device"
     },
     "accent": "#16a34a",
-    "tagline": "Save, sort and lock your files. Offline."
+    "tagline": "Save, sort and lock your files. Offline.",
+    "bubbles": [
+      "Saved to Documents · 2 files",
+      "Status saved from WhatsApp",
+      "Vault locked 🔒"
+    ]
   },
   {
     "name": "LinguaX Arc",
@@ -42,7 +47,12 @@
     "category": "Education · Android",
     "accent": "#2563eb",
     "tagline": "Corpus research. No laptop required.",
-    "icon2x": "assets/linguax/app-icon.webp"
+    "icon2x": "assets/linguax/app-icon.webp",
+    "bubbles": [
+      "“climate” · 1,248 hits in context",
+      "Top collocate: change",
+      "Works offline, on your phone"
+    ]
   },
   {
     "name": "MedQuiz",
@@ -210,6 +220,11 @@
         "width": 540,
         "height": 1102
       }
+    ],
+    "bubbles": [
+      "Cardiology · Q 128 of 10,012",
+      "Correct! +1 streak 🔥",
+      "Study offline, anywhere"
     ]
   }
 ]

@@ -185,14 +185,27 @@ def render_orbit(apps):
                  '<div class="ps-actions">'+get+more+'</div></article>')
         picks+=('<button class="ps-pick'+(' is-on' if i==0 else '')+'" type="button" data-ps-pick="'+str(i)+'" style="--accent:'+acc+'" aria-label="Show '+e(a['name'])+'" aria-pressed="'+('true' if i==0 else 'false')+'">'
                 '<img src="'+e(a['icon'])+'" width="56" height="56" alt="" decoding="async"><span>'+e(a['name'])+'</span></button>')
+    sets=''
+    for i,a in enumerate(shown):
+        bs=(a.get('bubbles') or [a.get('tagline') or a['name']])[:3]
+        sets+=('<div class="show-bset'+(' is-on' if i==0 else '')+'" data-ps-bset="'+str(i)+'" style="--accent:'+e(a.get('accent','#0071e3'))+'" aria-hidden="true">'
+               +''.join('<div class="show-bubble b'+str(k+1)+'" style="--d:'+str(round(.25+k*.22,2))+'s"><div class="show-bubble-in"><i class="show-orb"></i><span>'+e(t)+'</span></div></div>' for k,t in enumerate(bs))+'</div>')
+    new=next((a for a in shown if a['status']=='coming-soon'),shown[0] if shown else None)
+    badge=('<a class="show-new" href="'+e(new.get('learnMoreUrl') or 'apps/')+'"><span class="show-new-tag">New</span><span class="show-new-text">'+e(new['name'])+(' is coming soon' if new['status']=='coming-soon' else ' is on Google Play')+'</span><span class="show-new-go" aria-hidden="true">›</span></a>') if new else ''
+    words='Our apps, in your pocket.'.split(' ')
+    title=''.join('<span class="w'+(' is-accent' if k>=2 else '')+'" style="--i:'+str(k)+'">'+e(w)+'</span> ' for k,w in enumerate(words)).strip()
     return (ORBIT_START+'<section class="app-show" aria-labelledby="app-show-title" data-app-show>'
-            '<div class="show-copy"><p class="product-overline">DAILWIND APP STUDIO · ANDROID</p><h2 id="app-show-title">Our apps, in your pocket.</h2>'
-            '<p class="banner-tagline">Private, offline apps for study and research.</p></div>'
-            '<div class="show-stage"><div class="show-phone"><div class="show-screen" aria-live="polite">'
-            '<div class="ps-status" aria-hidden="true"><span>9:41</span><i class="ps-island"></i><span class="ps-sys">▮▮▮ ◔</span></div>'
-            +slides+'<i class="ps-home" aria-hidden="true"></i></div></div></div>'
+            '<div class="show-copy">'+badge+'<h2 id="app-show-title">'+title+'</h2>'
+            '<p class="banner-tagline">Private, offline Android apps for study, research and your everyday files.</p>'
+            '<div class="show-ctas"><a class="show-cta" href="apps/">Explore our apps<span class="show-cta-arrow" aria-hidden="true"></span></a>'
+            '<a class="show-cta2" href="toolkits/">Try free toolkits</a></div></div>'
+            '<div class="show-stage"><i class="show-glow" aria-hidden="true"></i><div class="show-bubbles">'+sets+'</div>'
+            '<div class="show-hand"><div class="show-screen" aria-live="polite">'
+            '<div class="ps-status" aria-hidden="true"><span>9:41</span><span class="ps-sys">▮▮▮ ◔</span></div>'
+            +slides+'<i class="ps-home" aria-hidden="true"></i></div>'
+            '<img class="show-hand-img" src="assets/apps/hand-phone-v1.webp" width="524" height="880" alt="" decoding="async" fetchpriority="high"></div>'
+            '<div class="show-fog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>'
             '<div class="show-picks" role="group" aria-label="Choose an app">'+picks+'</div>'
-            '<p class="show-all"><a class="underlink" href="apps/">See all apps in the Dailwind App Store <span aria-hidden="true">›</span></a></p>'
             '</section>'+ORBIT_END)
 
 def home_with_orbit(apps):
