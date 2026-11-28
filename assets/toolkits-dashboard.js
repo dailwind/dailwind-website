@@ -123,6 +123,16 @@
       ul.append(a);
     });
     rec.append(ul);
+    var clr = el('button', 'tkd-recent-clear', 'Clear');
+    clr.type = 'button';
+    clr.setAttribute('aria-label', 'Clear recently used tools');
+    clr.addEventListener('click', function () {
+      try { localStorage.removeItem('dailwind:recentTools'); } catch (e) {}
+      var old = document.querySelector('.finder-recent'); if (old) old.remove();
+      ul.remove(); clr.remove();
+      rec.append(el('p', 'tkd-empty', 'Tools you open will appear here, so you can jump straight back in.'));
+    });
+    rh.append(clr);
   } else {
     rec.append(el('p', 'tkd-empty', 'Tools you open will appear here, so you can jump straight back in.'));
   }

@@ -18,7 +18,7 @@ def main():
         pg.goto(base+'toolkits/');chips=pg.locator('.finder-recent-chip');assert chips.count()==2,chips.count();assert 'Synonym' in chips.first.text_content()
         pg.locator('body').click(position={'x':5,'y':5});pg.keyboard.press('Control+k');assert pg.evaluate('document.activeElement.id')=='toolkit-search'
         pg.locator('body').click(position={'x':5,'y':5});pg.keyboard.press('/');assert pg.evaluate('document.activeElement.id')=='toolkit-search'
-        pg.click('.finder-recent .finder-resume-clear');assert pg.locator('.finder-recent').count()==0;pg.reload();assert pg.locator('.finder-recent').count()==0
+        assert pg.locator('.tkd-recent-item').count()==2;pg.click('.tkd-recent-clear');assert pg.locator('.finder-recent').count()==0 and pg.locator('.tkd-recent-item').count()==0;pg.reload();assert pg.locator('.finder-recent').count()==0 and pg.locator('.tkd-recent-item').count()==0
         b.close()
     if srv:srv.shutdown()
     print('toolkit extras ok');return 0

@@ -86,6 +86,7 @@ def section(num,title,items,ident):
 
 def shell_parts(shell,title,desc,url,up):
     head=shell[:shell.index('</head>')]
+    head=head.replace('<link rel="stylesheet" href="../assets/toolkits-dashboard.css">','').replace('<script defer src="../assets/toolkits-dashboard.js"></script>','')  # the dashboard is for the Toolkits page only
     head=re.sub(r'<title>.*?</title>','<title>'+escape(title)+'</title>',head,flags=re.S)
     for pat in (r'(<meta name="description" content=")[^"]*',r'(<meta property="og:description" content=")[^"]*'):head=re.sub(pat,lambda m:m[1]+e(desc),head)
     head=re.sub(r'(<meta property="og:title" content=")[^"]*',lambda m:m[1]+e(title),head)

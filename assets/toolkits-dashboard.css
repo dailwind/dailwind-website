@@ -110,3 +110,5 @@ body.tk-dash .toolkit-card-top [class*=badge]+.tkd-go{margin-left:8px}
  body.tk-dash .toolkit-grid{grid-template-columns:1fr!important}
 }
 @media (prefers-reduced-motion:reduce){.tkd-bar-fill{animation:none}}
+.tkd-recent-clear{flex:none;border:0!important;background:rgba(255,255,255,.1)!important;color:rgba(255,255,255,.8)!important;font-size:12px!important;height:30px!important;min-height:0!important;padding:0 12px!important;border-radius:999px!important;cursor:pointer;box-shadow:none!important}
+.tkd-recent-clear:hover{background:rgba(255,255,255,.18)!important}
