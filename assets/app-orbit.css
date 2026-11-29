@@ -216,3 +216,7 @@ body:has(.app-show) main .banner-actions{gap:10px!important}
  .phone-banner .phone-shell{border-radius:46px}.phone-banner .phone-viewport{border-radius:42px;border-width:8px}
  .phone-banner .phone-viewport img,.phone-banner .phone-viewport::after{border-radius:34px}
 }
+/* Screen fills the whole display: the inner area keeps the screenshot's exact shape, so no black bands above or below. */
+.phone-banner .phone-viewport,.phone-banner .side-screen{box-sizing:content-box;border-width:7px;background:#fff}
+.phone-banner .phone-viewport img,.phone-banner .side-screen img{object-fit:cover;object-position:top}
+@media (max-width:900px){.phone-banner .phone-viewport{border-width:7px}}
