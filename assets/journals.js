@@ -60,7 +60,7 @@
     cur = b;
     nowAv.textContent = b.dataset.initials; nowAuthor.textContent = b.dataset.author;
     nowTitle.textContent = '“' + b.dataset.title + '”'; nowLink.href = b.dataset.url;
-    if (scroll) { var sh = $('[data-jl-shelf]'); if (sh.scrollWidth > sh.clientWidth) b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }
+    if (scroll) { var sh = $('[data-jl-shelf]'); if (sh.scrollWidth > sh.clientWidth) { var br = b.getBoundingClientRect(), sr = sh.getBoundingClientRect(); sh.scrollTo({ left: sh.scrollLeft + (br.left - sr.left) - (sr.width - br.width) / 2, behavior: 'smooth' }); } }
     restartRing();
   }
   books.forEach(function (b) {

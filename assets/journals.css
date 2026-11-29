@@ -143,7 +143,7 @@ body.jl-page{background:#ece7df}
 .jl-ring-bg{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.5}
 .jl-ring{fill:none;stroke:#2563eb;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:113.1;stroke-dashoffset:113.1}
 .jl-next:hover{background:rgba(255,255,255,.3)}
-@keyframes jlIn{from{opacity:0;transform:translateY(-12px);filter:blur(6px)}}
+@keyframes jlIn{from{opacity:0;transform:translateY(-12px)}}
 
 /* index below the room */
 .jl-index{max-width:1180px;margin:0 auto;padding:44px 20px 80px;color:#1d1d1f}
@@ -216,3 +216,5 @@ body.jl-page .jl-stage{top:var(--jl-hh)}
 body.jl-page .jl-ceil{position:absolute;left:0;right:0;top:0;height:calc(var(--jl-hh) + 46px);pointer-events:none;background:linear-gradient(90deg,#d6cfc1,#c2b8a8 18%,#b8a993 40%,#a8977e 62%,#9a8168 82%,#8d7358);-webkit-mask:linear-gradient(180deg,#000 var(--jl-hh),transparent);mask:linear-gradient(180deg,#000 var(--jl-hh),transparent)}
 @media (max-width:860px){body.jl-page .jl-ceil{background:linear-gradient(90deg,#c4b8a5,#b3a38c 50%,#a6947b)}}
 body:not(.jl-page) .jl-ceil{display:none}
+/* Frosted sidebar: brighter milky glass with a strong blur. */
+.jl-nav.glass,.jl-back.glass{background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.2));-webkit-backdrop-filter:blur(30px) saturate(160%) brightness(1.04);backdrop-filter:blur(30px) saturate(160%) brightness(1.04);border-color:rgba(255,255,255,.55)}
