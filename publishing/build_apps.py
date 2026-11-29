@@ -33,6 +33,8 @@ def load(path=ROOT/'publishing/apps.json'):
             if not (isinstance(pv,dict) and isinstance(pv.get('effective'),str) and isinstance(pv.get('sections'),list) and pv['sections']):raise ValueError('privacy needs effective and sections: '+a['name'])
         for x in a.get('screenshots',[]):
             if not (isinstance(x,dict) and (ROOT/x.get('src','')).exists() and x.get('alt')):raise ValueError('Bad screenshot: '+repr(x))
+        for x in a.get('phoneShots',[]):
+            if not (isinstance(x,dict) and (ROOT/x.get('src','')).exists()):raise ValueError('Bad phoneShots entry: '+repr(x))
         for k in ('details','features'):
             if k in a and not (isinstance(a[k],list) and all(isinstance(x,str) for x in a[k])):raise ValueError(k+' must be a list of strings')
     return apps
@@ -62,6 +64,23 @@ def detail_url(a):
     if a.get('learnMoreUrl'):return '../'+e(a['learnMoreUrl'])
     return ''
 
+def phone(a):
+    """A phone mockup that shows the app the way the home page hero phone does (decorative; the card text repeats it)."""
+    soon=a['status']=='coming-soon'
+    up='../'
+    ic=a.get('icon2x') or a.get('icon')
+    icon='<img class="aps-icon" src="'+up+e(ic)+'" width="96" height="96" alt="" loading="lazy" decoding="async">' if ic else '<span class="aps-icon aps-icon-text">'+e(initials(a['name']))+'</span>'
+    shots=(a.get('screenshots') or [])[1:4] or (a.get('phoneShots') or [])[:3]
+    body=('<div class="aps-shots">'+''.join('<img src="'+up+e(x['src'])+'" alt="" loading="lazy" decoding="async">' for x in shots)+'</div>') if shots else (
+        '<ul class="aps-feats">'+''.join('<li>'+e(f)+'</li>' for f in (a.get('features') or [])[:2])+'</ul>' if a.get('features') else '<p class="aps-desc">'+e(a['description'])+'</p>')
+    get='<span class="aps-get'+(' is-soon' if soon else '')+'">'+('Coming soon' if soon else 'Get it on Google Play')+'</span>'
+    return ('<div class="app-stage" aria-hidden="true"><div class="app-phone"><div class="app-phone-screen">'
+            '<div class="aps-status"><span>9:41</span><span class="aps-sys">▮▮▮ ◔</span></div>'
+            '<div class="aps-hero">'+icon+'<b>'+e(a['name'])+'</b><span class="aps-cat">'+e(a.get('category',''))+'</span>'
+            '<span class="aps-badge'+(' soon' if soon else '')+'">'+('Coming soon' if soon else 'On Google Play')+'</span></div>'
+            '<p class="aps-tag">'+e(a.get('tagline') or a['description'])+'</p>'+body+
+            '<div class="aps-actions">'+get+'</div><i class="aps-home"></i></div></div></div>')
+
 def card(a):
     soon=a['status']=='coming-soon'
     actions=[play(a)]
@@ -78,7 +97,8 @@ def card(a):
         # Icon link duplicates the name link, so keep it out of the tab order and accessibility tree.
         icon='<a class="app-icon-link" href="'+url+'" tabindex="-1" aria-hidden="true" aria-label="'+e(a['name'])+' details">'+icon+'</a>'
         name='<a class="app-name-link" href="'+url+'">'+name+'</a>'
-    return ('<article class="app-card'+(' soon' if soon else '')+'"><div class="app-card-head">'+icon+'<div class="app-title"><h3 class="app-name">'+name+'</h3>'+sub+badge(a)+'</div></div>'
+    acc=' style="--accent:'+e(a.get('accent','#2563eb'))+'"'
+    return ('<article class="app-card'+(' soon' if soon else '')+'"'+acc+'>'+phone(a)+'<div class="app-card-head">'+icon+'<div class="app-title"><h3 class="app-name">'+name+'</h3>'+sub+badge(a)+'</div></div>'
             '<p class="app-desc">'+e(a['description'])+'</p>'+act+'</article>')
 
 def section(num,title,items,ident):
@@ -97,7 +117,7 @@ def shell_parts(shell,title,desc,url,up):
     # Toolkits-only extras (icon motion styles, Recommended-by dialog) do not belong on app pages.
     head=re.sub(r'<script[^>]*src="\.\./assets/credits-3d\.js[^"]*"[^>]*></script>','',head)
     head=re.sub(r'<link rel="stylesheet" href="\.\./assets/(academic-review|credits-3d)\.css[^"]*">','',head)
-    head+='<link rel="stylesheet" href="../assets/apps.css?v=3"><script src="../assets/apps-motion.js?v=2" defer></script>'
+    head+='<link rel="stylesheet" href="../assets/apps.css?v=6"><script src="../assets/apps-motion.js?v=2" defer></script>'
     header='<body class="apps-body">'+shell[re.search(r'<body[^>]*>',shell).end():re.search(r'<main id="main"[^>]*>',shell).start()].replace(' aria-current="page"','').replace('<a href="../apps/" >','<a href="../apps/" aria-current="page">')
     if 'aria-current="page"' not in header:raise ValueError('Navigation is missing the Apps link.')
     footer=shell[shell.index('</main>')+7:]
@@ -111,9 +131,8 @@ def render(apps,shell):
     head,header,footer=shell_parts(shell,TITLE,DESC,'https://dailwind.com/apps/','../')
     live=[a for a in apps if a['status']=='live'];soon=[a for a in apps if a['status']=='coming-soon']
     main='<main id="main" class="apps-page"><section class="wrap apps-hero"><p class="eyebrow">DAILWIND APPS / ANDROID</p><h1>Dailwind App Store</h1><p class="lede">Apps by Arslan Tahir and Dailwind App Studio.<br>Available now on Google Play, with more on the way.</p></section>'
-    n=1
-    if live:main+=section('0'+str(n),'Available now',live,'apps-live');n+=1
-    if soon:main+=section('0'+str(n),'Coming soon',soon,'apps-soon')
+    # One showcase: every app in its own phone, three to a row (live apps first, then coming soon).
+    main+=section('01','All apps',live+soon,'apps-all')
     return head+header+main+'</main>'+footer
 
 def video(a,up):

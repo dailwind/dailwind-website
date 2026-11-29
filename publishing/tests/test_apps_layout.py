@@ -19,7 +19,7 @@ def main():
             for w in WIDTHS:
                 pg=b.new_page(viewport={'width':w,'height':900});pg.goto(base+path,wait_until='networkidle')
                 r=pg.evaluate("""()=>({sw:document.documentElement.scrollWidth,names:[...document.querySelectorAll('.app-card .app-name')].map(n=>{const cs=getComputedStyle(n);return [n.textContent,n.getBoundingClientRect().height,parseFloat(cs.lineHeight)]}),cats:[...document.querySelectorAll('.app-card:not(.app-detail-card) .app-category')].map(n=>[n.textContent,n.getBoundingClientRect().height,parseFloat(getComputedStyle(n).lineHeight)]),cards:[...document.querySelectorAll('.app-card')].map(c=>c.getBoundingClientRect().width),gap:(()=>{const h=document.querySelector('.apps-section>header h2'),g=document.querySelector('.app-grid');return h&&g?g.getBoundingClientRect().top-h.getBoundingClientRect().bottom:null})()})""")
-                grads=pg.evaluate("[...document.querySelectorAll('body,.header,main *')].filter(e=>getComputedStyle(e).backgroundImage.includes('gradient')).map(e=>e.className||e.tagName).slice(0,5)")
+                grads=pg.evaluate("[...document.querySelectorAll('body,.header,main *')].filter(e=>!e.closest('.app-stage')&&getComputedStyle(e).backgroundImage.includes('gradient')).map(e=>e.className||e.tagName).slice(0,5)")  # the phone showcase (.app-stage) uses gradients on purpose
                 if grads:fails.append((path,w,'gradient present',grads))
                 if r['sw']>w:fails.append((path,w,'horizontal scroll',r['sw']))
                 for t,hgt,lh in r['names']+(r['cats'] if path=='apps/' else []):

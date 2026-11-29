@@ -229,3 +229,6 @@ body.reading-greek .header,.reading-greek .header{border:0!important;background:
 body:not(.jl-page) .header:not(.home-header){background:rgba(255,255,255,.94)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important;backdrop-filter:saturate(180%) blur(20px)!important}
 /* Smoothness: these cards sit on a plain background, so a live blur behind them looks identical without it and only costs GPU work while scrolling. */
 .toolkits-apple .toolkit-card,.apps-body .app-card,body.ag-soft main :is(article,details),body.ag-soft .footer{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Home monitor: a looping screen recording of the toolkits in use. */
+.desktop-video{position:relative;aspect-ratio:16/10;background:#f3f3f1;overflow:hidden}
+.desktop-video video{display:block;width:100%;height:100%;object-fit:cover}
