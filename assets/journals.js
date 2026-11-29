@@ -74,20 +74,18 @@
   rows.forEach(function (r) { r.addEventListener('click', countOpen); });
 
   /* next, with a ring that fills while it waits */
-  var ring = $('[data-jl-ring]'), wait = 9000, t0 = 0, raf = 0, hold = false;
-  function restartRing() { t0 = performance.now(); }
-  function step(t) {
-    if (!hold && !d.hidden) {
-      var p = Math.min(1, (t - t0) / wait);
-      if (ring) ring.style.strokeDashoffset = String(113.1 * (1 - p));
-      if (p >= 1) next();
-    } else t0 += 16;
-    raf = requestAnimationFrame(step);
+  var ring = $('[data-jl-ring]'), wait = 9000, hold = false, fallback = 0;
+  /* The ring is a CSS animation (no per-frame script); it pauses on hover and while the room is off screen. */
+  function restartRing() {
+    if (!ring) { clearTimeout(fallback); fallback = setTimeout(next, wait); return; }
+    ring.classList.remove('is-run'); void ring.getBoundingClientRect(); ring.classList.add('is-run');
   }
+  if (ring) ring.addEventListener('animationend', function (e) { if (e.animationName === 'jlHalfL') next(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { room.classList.toggle('is-off', !en[0].isIntersecting); }).observe(room);
   function next() { var v = visible(); if (!v.length) return; var i = v.indexOf(cur); open(v[(i + 1) % v.length], true); }
   $('[data-jl-next]').addEventListener('click', next);
-  room.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse' && e.target.closest('.jl-shelf,.jl-now,.jl-bar,.jl-side')) hold = true; });
-  room.addEventListener('pointerout', function (e) { if (e.pointerType === 'mouse') hold = false; });
+  room.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse' && e.target.closest('.jl-shelf,.jl-now,.jl-bar,.jl-side')) { hold = true; room.classList.add('is-hold'); } });
+  room.addEventListener('pointerout', function (e) { if (e.pointerType === 'mouse') { hold = false; room.classList.remove('is-hold'); } });
 
   /* sections + search */
   var section = 'all', input = d.getElementById('article-search'), empty = $('[data-jl-empty]'), count = d.getElementById('article-count'), none = d.getElementById('article-no-results');
@@ -150,7 +148,7 @@
   });
 
   filter();
-  raf = requestAnimationFrame(step);
+  restartRing();
 })();
 /* Keep the room tucked exactly under the see-through header. */
 (()=>{const h=document.querySelector('.header');if(!h)return;const f=()=>document.body.style.setProperty('--jl-hh',h.offsetHeight+'px');f();addEventListener('resize',f,{passive:true});})();

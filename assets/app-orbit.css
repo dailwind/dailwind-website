@@ -93,7 +93,7 @@ body:has(.app-show) .app-show~*{position:relative}
 /* chat-like bubbles with orbs */
 .show-bubbles{position:absolute;inset:0;z-index:3;pointer-events:none}
 .show-bset{position:absolute;inset:0}
-.show-bubble{position:absolute;opacity:0;translate:calc(var(--px,0)*var(--depth,14px)) calc(var(--py,0)*var(--depth,14px));transition:translate .5s ease-out}
+.show-bubble{position:absolute;opacity:0}
 .show-bubble.b1{left:calc(50% - 470px);top:16%;--depth:22px}
 .show-bubble.b2{left:calc(50% + 200px);top:38%;--depth:-18px}
 .show-bubble.b3{left:calc(50% - 420px);top:62%;--depth:12px}

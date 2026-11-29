@@ -218,3 +218,15 @@ body.jl-page .jl-ceil{position:absolute;left:0;right:0;top:0;height:calc(var(--j
 body:not(.jl-page) .jl-ceil{display:none}
 /* Frosted sidebar: brighter milky glass with a strong blur. */
 .jl-nav.glass,.jl-back.glass{background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.2));-webkit-backdrop-filter:blur(30px) saturate(160%) brightness(1.04);backdrop-filter:blur(30px) saturate(160%) brightness(1.04);border-color:rgba(255,255,255,.55)}
+/* Progress ring built from two rotating halves: it runs on the GPU, so it costs the page nothing per frame. */
+.jl-prog{position:absolute;inset:1.9%;pointer-events:none}
+.jl-half{position:absolute;top:0;width:50%;height:100%;overflow:hidden}
+.jl-half-r{right:0}.jl-half-l{left:0}
+.jl-half i{position:absolute;top:0;width:200%;height:100%;box-sizing:border-box;border-radius:50%;border:clamp(2.6px,.42cqh,3.4px) solid transparent;transform:rotate(-135deg)}
+.jl-half-r i{left:-100%;border-top-color:#2563eb;border-right-color:#2563eb}
+.jl-half-l i{left:0;border-bottom-color:#2563eb;border-left-color:#2563eb}
+.jl-prog.is-run .jl-half-r i{animation:jlHalfR 4.5s linear forwards}
+.jl-prog.is-run .jl-half-l i{animation:jlHalfL 4.5s 4.5s linear forwards}
+@keyframes jlHalfR{to{transform:rotate(45deg)}}
+@keyframes jlHalfL{to{transform:rotate(45deg)}}
+.jl-room.is-hold .jl-prog i,.jl-room.is-off .jl-prog i,.jl-room.is-off::after{animation-play-state:paused}

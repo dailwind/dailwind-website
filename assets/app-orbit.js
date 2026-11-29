@@ -64,17 +64,6 @@
     var t = e.target.closest && e.target.closest('[data-motion-toggle]');
     if (t) setTimeout(function () { userPaused = t.getAttribute('aria-pressed') === 'true'; }, 0);
   });
-  // Bubbles drift a little with the mouse (depth effect).
-  var stage = root.querySelector('.show-stage');
-  if (stage) {
-    stage.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      var r = stage.getBoundingClientRect();
-      stage.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-      stage.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-    });
-    stage.addEventListener('pointerleave', function () { stage.style.setProperty('--px', 0); stage.style.setProperty('--py', 0); });
-  }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; root.classList.toggle('is-off', !visible); }).observe(root);
   document.addEventListener('visibilitychange', function () { root.classList.toggle('is-off', document.hidden || !visible); });
   document.documentElement.style.setProperty('--app-accent', accentOf(0));

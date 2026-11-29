@@ -227,3 +227,5 @@ body.reading-greek .header,.reading-greek .header{border:0!important;background:
  body .header nav>a:nth-child(3)[aria-current=page],body .header nav>a:nth-child(7)[aria-current=page]{background:var(--show-accent,#2563eb)!important;border-color:var(--show-accent,#2563eb)!important;color:#fff!important;font-weight:600!important}
 }
 body:not(.jl-page) .header:not(.home-header){background:rgba(255,255,255,.94)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important;backdrop-filter:saturate(180%) blur(20px)!important}
+/* Smoothness: these cards sit on a plain background, so a live blur behind them looks identical without it and only costs GPU work while scrolling. */
+.toolkits-apple .toolkit-card,.apps-body .app-card,body.ag-soft main :is(article,details),body.ag-soft .footer{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
