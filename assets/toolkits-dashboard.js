@@ -115,8 +115,10 @@
     list.forEach(function (x) {
       var c = bySlug[x.slug], a = el('a', 'tkd-recent-item');
       a.href = (c.querySelector('a.button') || {}).getAttribute ? c.querySelector('a.button').getAttribute('href') : '../' + x.slug + '/';
-      var ic = el('span', 'tkd-recent-icon', ((c.querySelector('.toolkit-symbol') || {}).textContent || '').trim());
-      ic.style.background = 'linear-gradient(135deg,' + (c.style.getPropertyValue('--t1') || '#555') + ',' + (c.style.getPropertyValue('--t2') || '#888') + ')';
+      var sym = c.querySelector('.toolkit-symbol'), art = sym && sym.querySelector('img');
+      var ic = el('span', 'tkd-recent-icon' + (art ? ' has-art' : ''), art ? '' : ((sym || {}).textContent || '').trim());
+      if (art) { var im = art.cloneNode(); im.removeAttribute('loading'); ic.append(im); }
+      else ic.style.background = 'linear-gradient(135deg,' + (c.style.getPropertyValue('--t1') || '#555') + ',' + (c.style.getPropertyValue('--t2') || '#888') + ')';
       var tx = el('span', 'tkd-recent-text');
       tx.append(el('b', '', nameOf(c).replace(/^Dailwind\s+/, '')), el('small', '', ((c.querySelector('.toolkit-task') || {}).textContent || '')));
       a.append(ic, tx, el('i', 'tkd-arrow', '↗'));

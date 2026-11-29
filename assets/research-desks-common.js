@@ -19,7 +19,7 @@ const num=n=>Number(n).toLocaleString('en-US'),mb=b=>Math.round(b/1048576)+' MB'
 const readFiles=async(input)=>{const out=[];let chars=0;for(const f of input.files){if(f.size>CAP.fileBytes)throw Error(f.name+' is larger than this device’s '+mb(CAP.fileBytes)+' per-file limit. Split it into smaller files.');if(!/\.(txt|md|csv|tsv)$/i.test(f.name)&&f.type&&!/^text\//.test(f.type))throw Error(f.name+': please add plain text (TXT, MD, CSV or TSV).');const text=await f.text();chars+=text.length;if(chars>CAP.chars)throw Error('These files exceed this device’s '+num(CAP.chars)+'-character limit for this desk. Use fewer or smaller files.');out.push({name:f.name.replace(/\.[^.]+$/,''),text});}return out;};
 const checkChars=(...parts)=>{const n=parts.reduce((a,t)=>a+String(t).length,0);if(n>CAP.chars)throw Error('This input has '+num(n)+' characters; this device’s limit for this desk is '+num(CAP.chars)+'. Split it into smaller parts.');return n;};
 // One background worker per page, so long analyses never freeze the page. A new run cancels the previous one.
-const WORKER_URL=typeof document!=='undefined'&&document.currentScript?new URL('research-desk-worker.js?v=20261103',document.currentScript.src).href:null;
+const WORKER_URL=typeof document!=='undefined'&&document.currentScript?new URL('research-desk-worker.js?v=20261129',document.currentScript.src).href:null;
 let worker=null,pending=null;
 const work=(task,payload,onProgress)=>new Promise((resolve,reject)=>{if(worker){worker.terminate();worker=null;if(pending)pending.reject(Object.assign(Error('Cancelled by a newer run.'),{cancelled:true}));}
 pending={reject};try{worker=new Worker(WORKER_URL);}catch(e){pending=null;reject(Error('Background processing is unavailable in this browser.'));return;}

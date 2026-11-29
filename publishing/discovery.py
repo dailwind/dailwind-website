@@ -42,6 +42,7 @@ PAGES={
  'register-profile/index.html':('Register Profile: Feature Counts per 1,000 Words | Dailwind','Count auditable surface features per 1,000 words for register exploration and multidimensional-analysis preparation. No Biber dimension scores.'),
  'forensic-compare/index.html':('Forensic Text Compare | Dailwind','Compare vocabulary, n-grams, punctuation and function-word rates in two texts. Descriptive similarities without authorship or legal verdicts.'),
  'readability-studio/index.html':("Readability & Lexical Diversity Analyzer | Dailwind","Compare texts on six readability formulas plus MTLD and HD-D lexical diversity, side by side, with the hardest sentences highlighted. Runs in your browser."),
+ 'topic-modeler/index.html':("Topic Modeling Lab: LDA Topics for Your Texts | Dailwind","Find the themes in a set of texts with LDA topic modelling. Top words, relevance ranking, coherence, topic share per document and CSV/JSON export. Runs in your browser."),
  'stylometry-lab/index.html':("Stylometry Lab: Burrows' Delta Authorship Comparison | Dailwind","Compare the style of three or more texts with Burrows' Delta, Cosine Delta or Eder's Delta on the most frequent words. A private, in-browser stylo alternative."),
  'parallel-aligner/index.html':("Parallel Text Aligner: Sentence Alignment & TMX | Dailwind","Align a text and its translation sentence by sentence with the Gale\u2013Church method, fix rows with merge and split, and export TSV, CSV or TMX. Runs locally."),
  'qualitative-coder/index.html':("Qualitative Coder for Survey & Interview Responses | Dailwind","Code open-ended survey answers or interview excerpts with your own codebook, keyword suggestions, memos, co-occurrence and Cohen's kappa. Saved only in your browser."),
@@ -54,7 +55,7 @@ PAGES={
  'corpus-toolkit/coverage.html':('Corpus Toolkit Features, Methods & Limits | Dailwind','See what Dailwind Corpus Toolkit supports: concordance, a CQL subset, word lists, n-grams, statistics and exports, with documented methods and current limits.'),
  'toolkit/linguistics/methods.html':('Research Lab Methods: TTR, Entropy & Tagging | Dailwind','How Dailwind Research Labs calculate lexical diversity, entropy, MATTR and sentence boundaries, plus the scope and limits of the English tagging models.'),
  'contact.html':('Contact: Collaboration & Research Services | Dailwind','Contact Dailwind App Studio about collaboration, writing, research tools, paid OCR services and access to protected research resources.')}
-TOOLS={name.split('/')[0] for name in PAGES if name.split('/')[0] in {'grammar-checker','corpus-toolkit','corpus-cleaner','stylistic-toolkit','file-converter','corpus-merger','english-ocr','pdf-tools','image-tools','metadata-studio','lexical-metrics','morphology-explorer','syntax-explorer','sentiment-studio','register-profile','forensic-compare','readability-studio','stylometry-lab','parallel-aligner','qualitative-coder','subtitle-corpus'}}
+TOOLS={name.split('/')[0] for name in PAGES if name.split('/')[0] in {'grammar-checker','corpus-toolkit','corpus-cleaner','stylistic-toolkit','file-converter','corpus-merger','english-ocr','pdf-tools','image-tools','metadata-studio','lexical-metrics','morphology-explorer','syntax-explorer','sentiment-studio','register-profile','forensic-compare','readability-studio','topic-modeler','stylometry-lab','parallel-aligner','qualitative-coder','subtitle-corpus'}}
 ORIGIN='https://dailwind.com'
 
 def canonical_route(url):
@@ -143,7 +144,7 @@ CK_ACCENTS={'case-converter':'#e11d48','corpus-cleaner':'#10b981','file-converte
  'image-resizer':'#f97316','citation-generator':'#4f46e5','corpus-merger':'#0d9488','english-ocr':'#2563eb','metadata-studio':'#a855f7',
  'forensic-compare':'#0f766e','parallel-aligner':'#06b6d4','pdf-tools':'#dc2626','image-converter':'#f59e0b','qualitative-coder':'#c026d3',
  'image-tools':'#ec4899','register-profile':'#65a30d','lexical-metrics':'#3b82f6','stylistic-toolkit':'#9333ea','subtitle-corpus':'#f43f5e',
- 'syntax-explorer':'#7c3aed','morphology-explorer':'#059669','passport-photo-maker':'#0891b2','text-statistics':'#ea580c','readability-studio':'#84cc16',
+ 'syntax-explorer':'#7c3aed','morphology-explorer':'#059669','passport-photo-maker':'#0891b2','text-statistics':'#ea580c','readability-studio':'#84cc16','topic-modeler':'#c2410c',
  'sentiment-studio':'#db2777','stylometry-lab':'#6366f1','synonym-explorer':'#ca8a04','text-humanizer':'#d946ef','text-to-speech':'#14b8a6'}
 def add_ck_skin(text,route,slugs):
  slug=route.split('/')[0]

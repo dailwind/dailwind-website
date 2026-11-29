@@ -61,7 +61,60 @@ const matcher=c=>{const res=c.kws.map(k=>k.includes(' ')?null:new RegExp('(?:^|[
 function suggest({responses,codes}){if(responses.length>CAP.responses)throw Error('Up to '+num(CAP.responses)+' responses can be coded at once on this device.');const ms=codes.map(matcher),out=[];
 for(let i=0;i<responses.length;i++){if(!(i&2047))tick('Checking keywords: '+Math.round(i/responses.length*100)+'%');const hit=[];for(let k=0;k<ms.length;k++)if(ms[k](responses[i]))hit.push(k);out.push(hit);}return out;}
 
-const TASKS={readability,stylometry,align,suggest};
+
+// Topic Modeling Lab: latent Dirichlet allocation (Blei, Ng & Jordan 2003) fitted by collapsed Gibbs sampling (Griffiths & Steyvers 2004).
+const TM_STOP=new Set(('a about above after again against all almost also although always am among an and another any anyone anything are around as at away back be became because become been before being below between both but by came can cannot could did do does doing done down during each either else enough even ever every few first for from further get gets getting give given go goes going gone got had has have having he her here hers herself him himself his how however i if in into is it its itself just know last least less let like made make makes many may me might more most much must my myself never new next no nobody none nor not nothing now of off often oh ok okay on once one only onto or other others otherwise ought our ours ourselves out over own per perhaps put quite rather really said same say says see seem seemed seems several shall she should since so some something sometimes still such take than that the their theirs them themselves then there therefore these they thing things this those though three through thus to together too took toward towards two under until up upon us use used using very via was way we well went were what whatever when where whether which while who whoever whole whom whose why will with within without would yeah yes yet you your yours yourself yourselves don didn doesn isn wasn weren won wouldn shouldn couldn hasn haven hadn aren ain ll ve re').split(' '));
+const rng=seed=>{let a=seed>>>0||1;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};};
+const tmDocs=(value,mode,size)=>{const texts=D.splitTexts(value,'Text');if(mode==='paragraphs')return texts.flatMap(t=>String(t.text).split(/\n\s*\n/).map(x=>x.trim()).filter(x=>x.length>0).map((x,i)=>({name:t.name+' ¶'+(i+1),text:x})));
+if(mode==='chunks'){const out=[];for(const t of texts){const ws=String(t.text).split(/\s+/).filter(Boolean);for(let i=0,n=1;i<ws.length;i+=size,n++)out.push({name:t.name+' · part '+n,text:ws.slice(i,i+size).join(' ')});}return out;}return texts;};
+function topics({value,mode,size,k,iters,seed,stop,minDf,maxDfPct,useStop}){
+k=Math.max(2,Math.min(40,k|0));iters=Math.max(50,Math.min(2000,iters|0));size=Math.max(50,Math.min(5000,size|0));
+const docs=tmDocs(value,mode,size);if(docs.length<2)throw Error('Topic modelling needs at least 2 documents. Split your text with ### headings, by paragraph, or into chunks.');
+if(docs.length>20000)throw Error('Up to 20,000 documents at once on this device. Use larger chunks.');
+const extra=new Set((stop||[]).map(w=>w.toLowerCase()));const notes=[];
+tick('Reading '+num(docs.length)+' documents…');
+const toks=docs.map(d=>D.words(d.text).filter(w=>w.length>2&&!/^\p{N}+$/u.test(w)&&!(useStop&&TM_STOP.has(w))&&!extra.has(w)));
+const df=new Map(),tf=new Map();
+for(const t of toks){for(const w of t)tf.set(w,(tf.get(w)||0)+1);for(const w of new Set(t))df.set(w,(df.get(w)||0)+1);}
+const M=docs.length,maxDf=M>=10?Math.floor(M*maxDfPct/100):M;
+let vocab=[...tf.keys()].filter(w=>df.get(w)>=minDf&&df.get(w)<=maxDf).sort((a,b)=>tf.get(b)-tf.get(a)||(a<b?-1:1));
+if(vocab.length>8000){notes.push('Vocabulary trimmed to the 8,000 most frequent words.');vocab=vocab.slice(0,8000);}
+if(vocab.length<k*3)throw Error('Only '+vocab.length+' usable words remain after filtering. Add more text, lower the minimum document frequency or use fewer topics.');
+const V=vocab.length,vi=new Map(vocab.map((w,i)=>[w,i]));
+const R=rng(seed||7);
+let ids=toks.map(t=>t.map(w=>vi.get(w)).filter(x=>x!==undefined));
+let N=ids.reduce((a,t)=>a+t.length,0);const CAPT=300000;
+if(N>CAPT){const keep=CAPT/N;ids=ids.map(t=>t.filter(()=>R()<keep));notes.push('To keep this fast on your device, a random '+Math.round(keep*100)+'% of tokens from every document was used ('+num(CAPT)+' of '+num(N)+').');N=ids.reduce((a,t)=>a+t.length,0);}
+if(N<50)throw Error('Too few words remain after filtering to find topics. Add more text.');
+const W=new Int32Array(N),Dd=new Int32Array(N),Z=new Int32Array(N);let p=0;ids.forEach((t,d)=>{for(const w of t){W[p]=w;Dd[p]=d;p++;}});
+const alpha=5/k,beta=0.01,Vb=V*beta;
+const nwk=new Int32Array(V*k),ndk=new Int32Array(M*k),nk=new Int32Array(k),nd=new Int32Array(M);
+for(let i=0;i<N;i++){const z=Math.floor(R()*k);Z[i]=z;nwk[W[i]*k+z]++;ndk[Dd[i]*k+z]++;nk[z]++;nd[Dd[i]]++;}
+const pr=new Float64Array(k);
+for(let it=0;it<iters;it++){tick('Sampling topics: iteration '+(it+1)+' of '+iters);
+ for(let i=0;i<N;i++){const w=W[i],d=Dd[i],z=Z[i],wo=w*k,dofs=d*k;nwk[wo+z]--;ndk[dofs+z]--;nk[z]--;
+  let tot=0;for(let t=0;t<k;t++){tot+=(nwk[wo+t]+beta)/(nk[t]+Vb)*(ndk[dofs+t]+alpha);pr[t]=tot;}
+  const u=R()*tot;let nz=0;while(nz<k-1&&pr[nz]<u)nz++;Z[i]=nz;nwk[wo+nz]++;ndk[dofs+nz]++;nk[nz]++;}}
+tick('Summarising topics…');
+const phi=(w,t)=>(nwk[w*k+t]+beta)/(nk[t]+Vb);
+const pw=new Float64Array(V);for(let w=0;w<V;w++){let c=0;for(let t=0;t<k;t++)c+=nwk[w*k+t];pw[w]=(c+beta)/(N+Vb);}
+const theta=(d,t)=>(ndk[d*k+t]+alpha)/(nd[d]+k*alpha);
+// document sets for coherence
+const docSet=new Map();
+const topicsOut=[];
+for(let t=0;t<k;t++){const order=[...Array(V).keys()].sort((a,b)=>nwk[b*k+t]-nwk[a*k+t]).slice(0,60);
+ const words=order.slice(0,30).map(w=>[vocab[w],phi(w,t)]);
+ const rel=order.map(w=>[w,0.6*Math.log(phi(w,t))+0.4*Math.log(phi(w,t)/pw[w])]).sort((a,b)=>b[1]-a[1]).slice(0,30).map(([w])=>[vocab[w],phi(w,t)]);
+ topicsOut.push({id:t+1,words,rel,top10:order.slice(0,10)});}
+const need=new Set(topicsOut.flatMap(t=>t.top10));for(const w of need)docSet.set(w,new Set());ids.forEach((t,d)=>{for(const w of t)if(need.has(w))docSet.get(w).add(d);});
+for(const t of topicsOut){let c=0,pairs=0;const ws=t.top10;for(let i=1;i<ws.length;i++)for(let j=0;j<i;j++){const a=docSet.get(ws[i]),b=docSet.get(ws[j]);let co=0;for(const x of a)if(b.has(x))co++;c+=Math.log((co+1)/Math.max(1,b.size));pairs++;}t.coherence=pairs?c/pairs:0;delete t.top10;
+ const id=t.id-1;let s=0;for(let d=0;d<M;d++)s+=theta(d,id)*nd[d];t.share=s/N;t.label=t.words.slice(0,3).map(x=>x[0]).join(' · ');}
+let ll=0;for(let i=0;i<N;i++){let s=0;const w=W[i],d=Dd[i];for(let t=0;t<k;t++)s+=theta(d,t)*phi(w,t);ll+=Math.log(s);}
+const docsOut=docs.map((d,i)=>{const th=[];for(let t=0;t<k;t++)th.push(nd[i]?theta(i,t):1/k);let best=0;for(let t=1;t<k;t++)if(th[t]>th[best])best=t;return{name:d.name,tokens:nd[i],theta:th,top:best+1};});
+const empty=docsOut.filter(d=>!d.tokens).length;if(empty)notes.push(num(empty)+' document(s) had no usable words after filtering; they are shown with even topic shares.');
+return{topics:topicsOut,docs:docsOut,k,V,N,M,iters,alpha,beta,perplexity:Math.exp(-ll/N),notes};}
+
+const TASKS={readability,stylometry,align,suggest,topics};
 globalThis.DailwindDeskTasks=TASKS;
 if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope){report=message=>self.postMessage({type:'progress',message});
 self.onmessage=e=>{const{task,payload}=e.data||{};try{if(!TASKS[task])throw Error('Unknown task.');self.postMessage({type:'result',result:TASKS[task](payload)});}catch(err){self.postMessage({type:'error',message:err&&err.message||String(err)});}};}

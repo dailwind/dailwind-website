@@ -28,6 +28,7 @@ THEMES = {
     'register-profile':     ('waves',   '#4d9a2a', '#a3d95b', '#2f855a'),
     'forensic-compare':     ('grid',    '#334155', '#3b82f6', '#94a3b8'),
     'readability-studio':   ('halo',    '#f59e0b', '#fbbf24', '#ef4444'),
+    'topic-modeler':        ('mesh',    '#c2410c', '#fb923c', '#7c2d12'),
     'stylometry-lab':       ('prism',   '#4338ca', '#818cf8', '#06b6d4'),
     'parallel-aligner':     ('ribbons', '#059669', '#34d399', '#0ea5e9'),
     'qualitative-coder':    ('dots',    '#db2777', '#f472b6', '#a855f7'),

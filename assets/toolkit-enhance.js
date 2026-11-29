@@ -4,7 +4,7 @@
 (()=>{
  const grid=document.querySelector('.finder-library');if(!grid)return;
  const cards=[...document.querySelectorAll('.toolkit-card[data-toolkit]')];if(!cards.length)return;
- const KEY='dailwind:lastToolkit',NEW=new Set(['subtitle-corpus','case-converter','text-statistics','synonym-explorer','citation-generator','text-to-speech','passport-photo-maker','image-resizer','image-converter','text-humanizer','ai-text-detector','grammar-checker','lexical-metrics','morphology-explorer','syntax-explorer','sentiment-studio','register-profile','forensic-compare','readability-studio','stylometry-lab','parallel-aligner','qualitative-coder']);
+ const KEY='dailwind:lastToolkit',NEW=new Set(['subtitle-corpus','case-converter','text-statistics','synonym-explorer','citation-generator','text-to-speech','passport-photo-maker','image-resizer','image-converter','text-humanizer','ai-text-detector','grammar-checker','lexical-metrics','morphology-explorer','syntax-explorer','sentiment-studio','register-profile','forensic-compare','readability-studio','topic-modeler','stylometry-lab','parallel-aligner','qualitative-coder']);
  const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch{return null;}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch{}}};
  const RKEY='dailwind:recentTools',recent={get(){try{const v=JSON.parse(localStorage.getItem(RKEY)||'[]');return Array.isArray(v)?v:[];}catch{return[];}}};
  const pushRecent=(slug,name)=>{try{const l=recent.get().filter(t=>t&&t.slug!==slug);l.unshift({slug,name,at:Date.now()});localStorage.setItem(RKEY,JSON.stringify(l.slice(0,6)));}catch{}};
@@ -28,7 +28,7 @@
  // 4b. Recently used tools (this browser only), linked to cards that still exist.
  {const bySlug=new Map(cards.map(c=>[c.dataset.toolkit,c])),list=recent.get().filter(t=>t&&bySlug.has(t.slug)).slice(0,6),anchor=document.querySelector('.finder-resume')||document.querySelector('.finder-privacy');
   if(list.length&&anchor){const nav=document.createElement('nav');nav.className='finder-recent';nav.setAttribute('aria-label','Recently used tools');const h=document.createElement('span');h.className='finder-recent-label';h.textContent='Recently used';nav.append(h);
-   list.forEach(t=>{const c=bySlug.get(t.slug),a=document.createElement('a');a.href=c.querySelector('a.button')?.getAttribute('href')||'../'+t.slug+'/';a.className='finder-recent-chip';a.textContent=(c.querySelector('.toolkit-symbol')?.textContent||'').trim()+' '+nameOf(c).replace(/^Dailwind\s+/,'');nav.append(a);});
+   list.forEach(t=>{const c=bySlug.get(t.slug),a=document.createElement('a');a.href=c.querySelector('a.button')?.getAttribute('href')||'../'+t.slug+'/';a.className='finder-recent-chip';a.textContent=(c.querySelector('.toolkit-symbol')?.dataset.glyph||c.querySelector('.toolkit-symbol')?.textContent||'').trim()+' '+nameOf(c).replace(/^Dailwind\s+/,'');nav.append(a);});
    const x=document.createElement('button');x.type='button';x.className='finder-resume-clear';x.textContent='Clear';x.setAttribute('aria-label','Clear recently used tools');x.addEventListener('click',()=>{try{localStorage.removeItem(RKEY);}catch{}nav.remove();});nav.append(x);anchor.after(nav);}}
  // 5. Keyboard: "/" focuses the task search, Escape clears it, arrow keys move between visible cards.
  const search=document.getElementById('toolkit-search');
