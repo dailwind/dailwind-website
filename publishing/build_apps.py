@@ -117,7 +117,7 @@ def shell_parts(shell,title,desc,url,up):
     # Toolkits-only extras (icon motion styles, Recommended-by dialog) do not belong on app pages.
     head=re.sub(r'<script[^>]*src="\.\./assets/credits-3d\.js[^"]*"[^>]*></script>','',head)
     head=re.sub(r'<link rel="stylesheet" href="\.\./assets/(academic-review|credits-3d)\.css[^"]*">','',head)
-    head+='<link rel="stylesheet" href="../assets/apps.css?v=6"><script src="../assets/apps-motion.js?v=2" defer></script>'
+    head+='<link rel="stylesheet" href="../assets/apps.css?v=7"><script src="../assets/apps-motion.js?v=2" defer></script>'
     header='<body class="apps-body">'+shell[re.search(r'<body[^>]*>',shell).end():re.search(r'<main id="main"[^>]*>',shell).start()].replace(' aria-current="page"','').replace('<a href="../apps/" >','<a href="../apps/" aria-current="page">')
     if 'aria-current="page"' not in header:raise ValueError('Navigation is missing the Apps link.')
     footer=shell[shell.index('</main>')+7:]

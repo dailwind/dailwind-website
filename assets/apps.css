@@ -174,3 +174,11 @@ body.apps-body{background:#f5f5f7;min-height:100vh;--apps-accent:#0066cc}
 .apps-hero::before{z-index:0}.apps-hero>*{position:relative;z-index:1}
 .apps-body .app-grid .app-card .app-link{color:color-mix(in srgb,var(--accent) 82%,#000)!important}
 .apps-body .app-grid .app-card .app-badge.soon{background:color-mix(in srgb,var(--accent) 12%,#fff);color:color-mix(in srgb,var(--accent) 78%,#000)}
+/* Realistic proportions: wider phone (iPhone 9:19.5 screen), thin bezel, true-to-size Dynamic Island. */
+.apps-page .apps-section.wrap{max-width:1200px}
+.app-stage{padding:30px 0 28px}
+.app-phone{width:min(268px,84%);padding:2.5px;border-radius:48px}
+.app-phone-screen{aspect-ratio:9/19.5;box-sizing:content-box;border-width:6px;border-radius:44px;background:#fff}
+.app-phone::after{top:14px;width:29%;height:auto;max-height:none;aspect-ratio:3.5/1}
+.app-phone::before{height:34px;box-shadow:0 46px 0 #a3a5aa}
+@media (max-width:600px){.app-phone{width:min(260px,74%)}}
