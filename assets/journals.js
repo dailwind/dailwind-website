@@ -152,3 +152,5 @@
   filter();
   raf = requestAnimationFrame(step);
 })();
+/* Keep the room tucked exactly under the see-through header. */
+(()=>{const h=document.querySelector('.header');if(!h)return;const f=()=>document.body.style.setProperty('--jl-hh',h.offsetHeight+'px');f();addEventListener('resize',f,{passive:true});})();

@@ -206,3 +206,13 @@ body.jl-page{background:#ece7df}
  .jl-list,.jl-about{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.jl-room::after,.jl-cover img{animation:none;transition:none}}
+/* Header blends into the reading room: see-through at the top, frosted once scrolled. */
+body.jl-page{--jl-hh:76px}
+@media (max-width:960px){body.jl-page{--jl-hh:48px}}
+body.jl-page .header:not(.is-scrolled):not(:has([aria-expanded="true"])){background:linear-gradient(180deg,rgba(248,244,238,.42),rgba(248,244,238,0))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+body.jl-page .jl-room{margin-top:calc(-1 * var(--jl-hh));padding-top:var(--jl-hh);height:calc(clamp(660px,56.25vw,940px) + var(--jl-hh));background:url("journals/room.avif") center 58%/cover no-repeat content-box,linear-gradient(90deg,#d6cfc1,#c2b8a8 18%,#b8a993 40%,#a8977e 62%,#9a8168 82%,#8d7358) border-box}
+body.jl-page .jl-stage{top:var(--jl-hh)}
+@media (max-width:860px){body.jl-page .jl-room{height:calc(780px + var(--jl-hh));background-position:46% 58%,0 0}}
+body.jl-page .jl-ceil{position:absolute;left:0;right:0;top:0;height:calc(var(--jl-hh) + 46px);pointer-events:none;background:linear-gradient(90deg,#d6cfc1,#c2b8a8 18%,#b8a993 40%,#a8977e 62%,#9a8168 82%,#8d7358);-webkit-mask:linear-gradient(180deg,#000 var(--jl-hh),transparent);mask:linear-gradient(180deg,#000 var(--jl-hh),transparent)}
+@media (max-width:860px){body.jl-page .jl-ceil{background:linear-gradient(90deg,#c4b8a5,#b3a38c 50%,#a6947b)}}
+body:not(.jl-page) .jl-ceil{display:none}
