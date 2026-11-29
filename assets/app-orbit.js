@@ -75,7 +75,8 @@
     });
     stage.addEventListener('pointerleave', function () { stage.style.setProperty('--px', 0); stage.style.setProperty('--py', 0); });
   }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(root);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; root.classList.toggle('is-off', !visible); }).observe(root);
+  document.addEventListener('visibilitychange', function () { root.classList.toggle('is-off', document.hidden || !visible); });
   document.documentElement.style.setProperty('--app-accent', accentOf(0));
   links(0);
   schedule();
