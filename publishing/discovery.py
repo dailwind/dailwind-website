@@ -18,6 +18,7 @@ PAGES={
  'stylistic-toolkit/index.html':('Stylistic Toolkit: Parallelism & Deviation Analysis | Dailwind','Explore parallelism and possible deviation across eight linguistic levels. Inspect textual evidence and record your own close-reading interpretation.'),
  'mat-cleaner/index.html':('MAT Tagger Cleaner: Paid Corpus Preparation | Dailwind','Need a corpus prepared for MAT tagging? Dailwind App Studio offers paid corpus preparation for MAT. Email arslan@dailwind.com to discuss your project.'),
  'file-converter/index.html':('File Converter: PDF, Word & Text Converter | Dailwind','Extract selectable PDF and DOCX text in your browser. Save TXT, text-only Word or text-only PDF copies, individually or in a batch. Scanned documents need OCR first.'),
+ 'line-trimmer/index.html':('Line Trimmer: Remove Header & Footer Lines from TXT Files | Dailwind','Delete the first or last lines of one TXT file or a whole folder at once. Live preview, blank-line aware counting and a ZIP that keeps your folder structure. Runs in your browser.'),
  'corpus-merger/index.html':('Corpus Merger: Merge Text Files Online | Dailwind','Arrange documents, choose separators and combine files into one TXT or text-only Word document. Merge corpus files locally on your device.'),
  'english-ocr/index.html':('English OCR for Scanned Books & PDFs | Dailwind','Convert printed English scans and PDF page images into editable text. Enhance pages, review recognition results and download TXT or text-only Word.'),
  'pdf-tools/index.html':('PDF Tools: PDF Splitter & Optimizer | Dailwind','Split PDFs into parts, choose page ranges or optimize document structure. Create manageable files for reading and research in your browser.'),
@@ -55,7 +56,7 @@ PAGES={
  'corpus-toolkit/coverage.html':('Corpus Toolkit Features, Methods & Limits | Dailwind','See what Dailwind Corpus Toolkit supports: concordance, a CQL subset, word lists, n-grams, statistics and exports, with documented methods and current limits.'),
  'toolkit/linguistics/methods.html':('Research Lab Methods: TTR, Entropy & Tagging | Dailwind','How Dailwind Research Labs calculate lexical diversity, entropy, MATTR and sentence boundaries, plus the scope and limits of the English tagging models.'),
  'contact.html':('Contact: Collaboration & Research Services | Dailwind','Contact Dailwind App Studio about collaboration, writing, research tools, paid OCR services and access to protected research resources.')}
-TOOLS={name.split('/')[0] for name in PAGES if name.split('/')[0] in {'grammar-checker','corpus-toolkit','corpus-cleaner','stylistic-toolkit','file-converter','corpus-merger','english-ocr','pdf-tools','image-tools','metadata-studio','lexical-metrics','morphology-explorer','syntax-explorer','sentiment-studio','register-profile','forensic-compare','readability-studio','topic-modeler','stylometry-lab','parallel-aligner','qualitative-coder','subtitle-corpus'}}
+TOOLS={name.split('/')[0] for name in PAGES if name.split('/')[0] in {'grammar-checker','corpus-toolkit','corpus-cleaner','stylistic-toolkit','file-converter','corpus-merger','line-trimmer','english-ocr','pdf-tools','image-tools','metadata-studio','lexical-metrics','morphology-explorer','syntax-explorer','sentiment-studio','register-profile','forensic-compare','readability-studio','topic-modeler','stylometry-lab','parallel-aligner','qualitative-coder','subtitle-corpus'}}
 ORIGIN='https://dailwind.com'
 
 def canonical_route(url):
@@ -109,7 +110,9 @@ def add_app_embed(text,route,slugs):
  if route!=slug+'/index.html' or slug not in slugs or 'app-embed.js' in text:return text
  return text.replace('</head>','<link rel="stylesheet" href="../assets/app-embed.css"><script defer src="../assets/app-embed.js"></script></head>',1)
 
-SUBTITLE_SKIP={'subtitle-corpus','metadata-studio'}
+SUBTITLE_SKIP={'subtitle-corpus','metadata-studio','line-trimmer'}
+# Tools with their own TXT-only file and folder pickers: no ODT reader or extra folder buttons.
+OWN_FILES={'line-trimmer'}
 
 def add_subtitle_support(text,route,slugs):
  # SRT / VTT / SBV files accepted by every text tool (converted to plain text in the browser).
@@ -121,7 +124,7 @@ def add_subtitle_support(text,route,slugs):
 def add_multi_file(text,route,slugs):
  # Several files and whole folders for every toolkit upload.
  slug=route.split('/')[0]
- if route!=slug+'/index.html' or slug not in slugs or slug in {'pmc','mat-cleaner'} or 'multi-file.js' in text:return text
+ if route!=slug+'/index.html' or slug not in slugs or slug in {'pmc','mat-cleaner'}|OWN_FILES or 'multi-file.js' in text:return text
  if not re.search(r'<input[^>]*type="file"',text):return text
  return text.replace('</head>','<script defer src="../assets/multi-file.js"></script></head>',1)
 
@@ -134,14 +137,14 @@ def add_download_clarity(text,route,slugs):
 def add_odt_support(text,route,slugs):
  # OpenDocument (.odt) files accepted wherever a tool reads text or Word files.
  slug=route.split('/')[0]
- if route!=slug+'/index.html' or slug not in slugs or slug in {'pmc','mat-cleaner'} or 'odt-support.js' in text:return text
+ if route!=slug+'/index.html' or slug not in slugs or slug in {'pmc','mat-cleaner'}|OWN_FILES or 'odt-support.js' in text:return text
  if not re.search(r'<input[^>]*type="file"[^>]*accept="[^"]*(\.txt|\.docx|text/plain)',text):return text
  return text.replace('</head>','<script defer src="../assets/odt-support.js"></script></head>',1)
 
 # Corpus-Toolkit look for every other toolkit (Nov 2026): same canvas, hero, numbered white cards and
 # charcoal buttons, but each toolkit gets its own colour. The page keeps all its own controls and scripts.
 CK_ACCENTS={'case-converter':'#e11d48','corpus-cleaner':'#10b981','file-converter':'#0ea5e9','ai-text-detector':'#8b5cf6','grammar-checker':'#16a34a',
- 'image-resizer':'#f97316','citation-generator':'#4f46e5','corpus-merger':'#0d9488','english-ocr':'#2563eb','metadata-studio':'#a855f7',
+ 'image-resizer':'#f97316','citation-generator':'#4f46e5','corpus-merger':'#0d9488','line-trimmer':'#4f46e5','english-ocr':'#2563eb','metadata-studio':'#a855f7',
  'forensic-compare':'#0f766e','parallel-aligner':'#06b6d4','pdf-tools':'#dc2626','image-converter':'#f59e0b','qualitative-coder':'#c026d3',
  'image-tools':'#ec4899','register-profile':'#65a30d','lexical-metrics':'#3b82f6','stylistic-toolkit':'#9333ea','subtitle-corpus':'#f43f5e',
  'syntax-explorer':'#7c3aed','morphology-explorer':'#059669','passport-photo-maker':'#0891b2','text-statistics':'#ea580c','readability-studio':'#84cc16','topic-modeler':'#c2410c',
@@ -192,7 +195,7 @@ def add_site_header(text,route,slugs):
  text=text.replace('</head>','<link rel="stylesheet" href="../assets/site-header.css"><script defer src="../assets/site-header.js"></script><link rel="stylesheet" href="../assets/tool-ui.css"><script defer src="../assets/tool-ui.js"></script></head>',1)
  return re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+bar+local,text,count=1,flags=re.I)
 
-TOOL_NAMES={'english-ocr':'English OCR','corpus-cleaner':'Corpus Cleaner','corpus-merger':'Corpus Merger','file-converter':'File Converter','image-tools':'Image Studio','metadata-studio':'Metadata Studio','pdf-tools':'PDF Tools'}
+TOOL_NAMES={'line-trimmer':'Line Trimmer','english-ocr':'English OCR','corpus-cleaner':'Corpus Cleaner','corpus-merger':'Corpus Merger','file-converter':'File Converter','image-tools':'Image Studio','metadata-studio':'Metadata Studio','pdf-tools':'PDF Tools'}
 def tool_name(text,slug):
  # The tool's name, shown under the top bar (taken from the tool's own old title bar).
  if slug in TOOL_NAMES:return TOOL_NAMES[slug]

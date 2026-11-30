@@ -17,6 +17,7 @@ THEMES = {
     'file-converter':       ('beams',   '#4f46e5', '#22b8cf', '#a78bfa'),
     'subtitle-corpus':      ('ribbons', '#ff453a', '#ff9f0a', '#ff2d55'),
     'corpus-merger':        ('rings',   '#e08a00', '#ffcc00', '#ff7a45'),
+    'line-trimmer':         ('beams',   '#4f46e5', '#22c3ee', '#312e81'),
     'english-ocr':          ('grid',    '#0a84ff', '#64d2ff', '#5e5ce6'),
     'pdf-tools':            ('halo',    '#e0245e', '#ff6b6b', '#8e2de2'),
     'image-tools':          ('mesh',    '#d63384', '#ff8fab', '#ffb86b'),

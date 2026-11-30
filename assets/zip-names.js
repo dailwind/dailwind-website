@@ -5,7 +5,7 @@
   'use strict';
   var slug = location.pathname.split('/').filter(function (x) { return x && x !== 'index.html'; }).pop() || '';
   var NAMES = {
-    'corpus-cleaner': 'Cleaned-Files', 'file-converter': 'Converted-Files', 'corpus-merger': 'Merged-Files',
+    'corpus-cleaner': 'Cleaned-Files', 'file-converter': 'Converted-Files', 'corpus-merger': 'Merged-Files', 'line-trimmer': 'Trimmed-Files',
     'english-ocr': 'OCR-Pages', 'pdf-tools': 'PDF-Parts', 'image-converter': 'Converted-Images', 'image-resizer': 'Resized-Images',
     'subtitle-corpus': 'Subtitle-Corpus', 'metadata-studio': 'Corpus-Catalogue', 'corpus-toolkit': 'Corpus-Results',
     'passport-photo-maker': 'Passport-Photos'

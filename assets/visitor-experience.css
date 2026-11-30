@@ -17,7 +17,7 @@
 .finder-group .toolkit-card:hover{transform:translateY(-3px);box-shadow:0 14px 36px #1827440d}
 .toolkit-card[data-toolkit=stylistic-toolkit],.toolkit-card[data-toolkit=file-converter]{--tool-tint:#f2edff;--tool-accent:#7349c6}
 .toolkit-card[data-toolkit=corpus-cleaner],.toolkit-card[data-toolkit=english-ocr]{--tool-tint:#eaf8f7;--tool-accent:#007a7d}
-.toolkit-card[data-toolkit=corpus-merger],.toolkit-card[data-toolkit=metadata-studio]{--tool-tint:#fff4e8;--tool-accent:#a45412}
+.toolkit-card[data-toolkit=line-trimmer]{--tool-tint:#eef2ff;--tool-accent:#4f46e5}.toolkit-card[data-toolkit=corpus-merger],.toolkit-card[data-toolkit=metadata-studio]{--tool-tint:#fff4e8;--tool-accent:#a45412}
 .toolkit-card[data-toolkit=image-tools]{--tool-tint:#fff0f5;--tool-accent:#b72e69}
 .finder-group .toolkit-symbol{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:var(--tool-tint);color:var(--tool-accent);font-size:27px;line-height:1;box-shadow:inset 0 0 0 1px #00000005}
 .finder-group .toolkit-card h3{color:#1d1d1f;font-weight:650}.finder-group .toolkit-card p{color:#62626b}.finder-group .toolkit-card .toolkit-task{color:#35353e}

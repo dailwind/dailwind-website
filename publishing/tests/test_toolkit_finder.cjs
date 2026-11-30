@@ -21,4 +21,7 @@ assert.ok(F.rank('Clean damaged OCR text',C).some(t=>t.slug==='corpus-cleaner'||
 assert.ok(F.rank('text',C).length<C.length);
 // Generic one-word queries must not return the entire catalog
 assert.ok(F.rank('text',C).length<=Math.ceil(C.length*0.7));
+assert.equal(F.rank('delete first 3 lines from txt files',C)[0].slug,'line-trimmer');
+assert.equal(F.rank('remove footer from every file',C)[0].slug,'line-trimmer');
+assert.equal(F.rank('pehli line delete',C)[0].slug,'line-trimmer');
 console.log('toolkit finder rank tests passed',C.length);

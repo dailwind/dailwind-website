@@ -16,6 +16,7 @@
   "contact.html",
   "corpus-cleaner",
   "corpus-merger",
+  "line-trimmer",
   "subtitle-corpus",
   "corpus-toolkit",
   "english-ocr",
